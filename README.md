@@ -5,7 +5,7 @@
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Checkpoints%20Coming%20Soon-ffd21e.svg)](https://huggingface.co/JohannesTheo/robust-detection-baselines)
 [![Weights & Biases](https://img.shields.io/badge/W%26B-Benchmark%20Logs-FFBE00.svg)](https://wandb.ai/theodoridis/robust-detection-baselines)
 
-Official codebase for the TMLR paper **"Robustness and Out-of-Distribution Generalization in Object Detection and Instance Segmentation Models"**.
+Official codebase for the paper **"Robustness and Out-of-Distribution Generalization in Object Detection and Instance Segmentation Models"** [TMLR 2026].
 
 [Overview](#overview) · [Model Zoo](#model-zoo) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Features](#features) · [License & Attribution](#license--attribution) · [Citation](#citation)
 
