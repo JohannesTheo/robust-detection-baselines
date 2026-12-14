@@ -1,6 +1,6 @@
 # Backbone Exploration (44 Backbones)
 
-[← Back to README](../README.md#model-zoo) · [Framework Exploration (33 Frameworks) →](frameworks.md)
+[← Back to README](../README.md#model-zoo) · [Frameworks (33)](frameworks.md) · [Scale (28)](scale.md) · [Combinations (26)](combinations.md)
 
 All 44 backbones trained with **Mask R-CNN** under aligned settings (**3x LSJ**, AdamW) and evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`), sorted by MS-COCO bbox AP (AP<sup>b</sup>). Per-run training and evaluation logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
