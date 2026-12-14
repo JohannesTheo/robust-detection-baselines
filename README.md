@@ -2,7 +2,7 @@
 
 [![Paper (TMLR)](https://img.shields.io/badge/TMLR-OpenReview-b31b1b.svg)](https://openreview.net/forum?id=M2Kw5EHTsC)
 [![License: Apache-2.0](https://img.shields.io/badge/Code%20License-Apache--2.0%20%2B%20Third--Party-blue.svg)](licenses/THIRD_PARTY.md)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Checkpoints%20Coming%20Soon-ffd21e.svg)](https://huggingface.co/JohannesTheo/robust-detection-baselines)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20Zoo-ffd21e.svg)](https://huggingface.co/JohannesTheo/robust-detection-baselines)
 [![Weights & Biases](https://img.shields.io/badge/W%26B-Benchmark%20Logs-FFBE00.svg)](https://wandb.ai/theodoridis/robust-detection-baselines)
 
 Official codebase for the paper **"Robustness and Out-of-Distribution Generalization in Object Detection and Instance Segmentation Models"** [TMLR 2026].
@@ -25,27 +25,27 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 ## Model Zoo
 
 - **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All 298 training and evaluation runs (public logs, curves, and full metric breakdowns).
-- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints for all paper models *(coming soon)*.
+- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (76 Backbone & Framework models live; Scale & Ablations following).
 
 ### Backbone Exploration (Mask R-CNN + Backbone)
 
-| W&B | HF | Backbone | COCO<br>AP<sup>b</sup> | COCO<br>AP<sup>m</sup> | COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Config |
+| W&B | HF | Backbone | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Config |
 |:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/1o44rchh) | soon | **TransNeXt-T** | **52.1** | **46.5** | **31.1** | 22.9 | 32.2 | **31.8** | **8.4** | **36.7** | 70.5 | **37.1** | 71.3 | [cfg](configs/models/mask_rcnn/mask_rcnn_transnext_t_fpn.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/0o1z83wx) | soon | **DAT-T++** | 50.8 | 45.5 | 30.2 | **23.5** | 32.9 | 30.6 | 7.8 | 36.2 | **71.3** | 36.1 | 71.1 | [cfg](configs/models/mask_rcnn/mask_rcnn_dat++_t_fpn.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/9p2lnnks) | soon | **BiFormer-S** | 50.7 | 45.5 | 30.0 | 22.5 | **33.9** | 30.5 | 7.6 | 35.2 | 69.4 | 36.6 | **72.1** | [cfg](configs/models/mask_rcnn/mask_rcnn_biformer_s_sbn_fpn.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/6ti274u6) | soon | **ResNet-50** *(Baseline)* | 44.3 | 40.6 | 25.9 | 22.3 | 29.4 | 19.0 | -1.0 | 23.2 | 52.4 | 25.4 | 57.4 | [cfg](configs/models/mask_rcnn/mask_rcnn_r50_sbn_fpn.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/1o44rchh) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_transnext_t_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | **TransNeXt-T** | **52.1** | **46.5** | **31.1** | 22.9 | 32.2 | **31.8** | **8.4** | **36.7** | 70.5 | **37.1** | 71.3 | [cfg](configs/models/mask_rcnn/mask_rcnn_transnext_t_fpn.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/0o1z83wx) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_dat++_t_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | **DAT-T++** | 50.8 | 45.5 | 30.2 | **23.5** | 32.9 | 30.6 | 7.8 | 36.2 | **71.3** | 36.1 | 71.1 | [cfg](configs/models/mask_rcnn/mask_rcnn_dat++_t_fpn.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/9p2lnnks) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | **BiFormer-S** | 50.7 | 45.5 | 30.0 | 22.5 | **33.9** | 30.5 | 7.6 | 35.2 | 69.4 | 36.6 | **72.1** | [cfg](configs/models/mask_rcnn/mask_rcnn_biformer_s_sbn_fpn.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/6ti274u6) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/baseline_exploration/mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors) | **ResNet-50** *(Baseline)* | 44.3 | 40.6 | 25.9 | 22.3 | 29.4 | 19.0 | -1.0 | 23.2 | 52.4 | 25.4 | 57.4 | [cfg](configs/models/mask_rcnn/mask_rcnn_r50_sbn_fpn.py) |
 
 → [Complete Backbone Exploration table (44 backbones)](model_zoo/backbones.md)
 
 ### Framework Exploration (Framework + ResNet-50)
 
-| W&B | HF | Framework | COCO<br>AP<sup>b</sup> | COCO<br>AP<sup>m</sup> | COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Config |
+| W&B | HF | Framework | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Config |
 |:---:|:---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/eo2as2fr) | soon | **DDQ-DETR** | **54.4** | — | — | **26.5** | **36.3** | **26.3** | **1.8** | **32.0** | **58.7** | **33.8** | **62.0** | [cfg](configs/models/ddq/ddq_detr_5s_r50_sbn_cm.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/edw8tqv3) | soon | **Align-DETR** | 53.8 | — | — | 24.6 | 34.5 | 25.2 | 1.0 | 31.4 | 58.5 | 33.3 | 61.9 | [cfg](configs/models/align_detr/align_detr_r50_sbn_cm.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/owtey2xl) | soon | **Co-DETR** | 53.7 | — | — | 25.2 | 35.1 | 24.5 | 0.3 | 31.3 | 58.2 | 32.8 | 61.0 | [cfg](configs/models/co_detr/co_detr_r50_sbn_cm.py) |
-| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/6ti274u6) | soon | **Mask R-CNN** *(Baseline)* | 44.3 | 40.6 | 25.9 | 22.3 | 29.4 | 19.0 | -1.0 | 23.2 | 52.4 | 25.4 | 57.4 | [cfg](configs/models/mask_rcnn/mask_rcnn_r50_sbn_fpn.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/eo2as2fr) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/framework_exploration/ddq_detr_5s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors) | **DDQ-DETR** | **54.4** | — | — | **26.5** | **36.3** | **26.3** | **1.8** | **32.0** | **58.7** | **33.8** | **62.0** | [cfg](configs/models/ddq/ddq_detr_5s_r50_sbn_cm.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/edw8tqv3) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/framework_exploration/align_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x.safetensors) | **Align-DETR** | 53.8 | — | — | 24.6 | 34.5 | 25.2 | 1.0 | 31.4 | 58.5 | 33.3 | 61.9 | [cfg](configs/models/align_detr/align_detr_r50_sbn_cm.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/owtey2xl) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/framework_exploration/co_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x.safetensors) | **Co-DETR** | 53.7 | — | — | 25.2 | 35.1 | 24.5 | 0.3 | 31.3 | 58.2 | 32.8 | 61.0 | [cfg](configs/models/co_detr/co_detr_r50_sbn_cm.py) |
+| [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/6ti274u6) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/baseline_exploration/mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors) | **Mask R-CNN** *(Baseline)* | 44.3 | 40.6 | 25.9 | 22.3 | 29.4 | 19.0 | -1.0 | 23.2 | 52.4 | 25.4 | 57.4 | [cfg](configs/models/mask_rcnn/mask_rcnn_r50_sbn_fpn.py) |
 
 → [Complete Framework Exploration table (33 frameworks)](model_zoo/frameworks.md)
 
@@ -158,21 +158,24 @@ Add `--amp` for mixed-precision training and `--wandb-entity <entity> --wandb-pr
 
 ### Evaluation (`--val-only`)
 
+Load any registered checkpoint directly via `hf://<run_name>` (or pass a local `.safetensors` path):
+
 ```bash
 torchrun --standalone --nnodes=1 --nproc-per-node=8 train.py \
     --launcher pytorch \
     --data-root /path/to/datasets \
-    --model align_detr/align_detr_transnext_b_cm.py \
+    --model ddq/ddq_detr_5s_r50_sbn_cm.py \
     --dataset ms_coco.py \
     --dataloader dataloader.py \
-    --train-pipeline train_lsj_p512.py \
+    --train-pipeline train_lsj.py \
     --test-pipeline test_se_800.py \
     --schedule swin_mm_3x.py \
     --val-only \
-    --model-weights /path/to/model.safetensors \
+    --model-weights hf://ddq_detr_5s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x \
     --extra-datasets nao coco-o
 ```
 
+- **Browse registered models in Python:** `from robdet.hub import list_models, get_model_info` (see [`robdet/hub/manifest.json`](robdet/hub/manifest.json)).
 - **DiffusionDet multi-seed eval:** Pass `--fixed-val-seed 0` (and repeat for `1`, `2`) to average across 3 fixed proposal seeds.
 - **Skip the 5k train-split eval:** Append `--cfg-options val_cfg.train_val_dataloader=None test_cfg.train_val_dataloader=None`.
 
