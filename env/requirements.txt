@@ -1,0 +1,33 @@
+--find-links https://download.openmmlab.com/mmcv/dist/cu121/torch2.4/index.html
+--only-binary mmcv
+
+# Core PyTorch + OpenMMLab stack (Python 3.11, Linux x86_64, CUDA 12.1)
+# Install with: uv pip install --torch-backend=cu121 -r env/requirements.txt
+torch==2.4.0
+torchvision==0.19.0
+mmcv==2.2.0
+mmengine==0.10.5
+mmpretrain==1.2.0
+
+# Compatibility pins & build tools (wheel/ninja needed for optional local CUDA ops)
+numpy==1.26.4
+setuptools<81
+wheel
+ninja
+
+# Vision, modeling, logging & Hugging Face Hub utilities
+opencv-python==4.10.0.84
+timm==1.0.15
+fairscale
+gdown
+safetensors
+huggingface_hub<1.0
+wandb
+
+# Pinned forks & evaluation packages
+mmdet @ git+https://github.com/JohannesTheo/mmdetection.git@34a729fc3794fa59de8f72748b537bcba52f0cf4
+detectron2 @ git+https://github.com/JohannesTheo/detectron2.git@9731a874f5374fa75e0c11441c1767e4e7e5701b
+boundary-iou @ git+https://github.com/JohannesTheo/boundary-iou-api.git@305cf9dbd63ad2b11d87c69148ad9fcf7b99d1e4
+tidecv @ git+https://github.com/JohannesTheo/tide.git@02e12418433b48a2e0f44966a81ad121f3a94709
+faster-coco-eval @ git+https://github.com/JohannesTheo/faster_coco_eval.git@60e2b382c807079f32f58c18c46e142b3522ebc8
+imagecorruptions @ git+https://github.com/bethgelab/imagecorruptions.git@3bab9d917b20118867f2977bd54bb0ba30aa74bb

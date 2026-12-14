@@ -1,0 +1,1 @@
+from .maskformer_fusion_head import MaskFormerFusionHead_RDB

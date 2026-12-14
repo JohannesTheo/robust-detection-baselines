@@ -1,0 +1,14 @@
+# Keep core stack pinned so compiling local CUDA ops never upgrades torch, numpy, or setuptools
+# Install with: uv pip install --torch-backend=cu121 --no-build-isolation -r env/requirements-cuda-ops.txt
+# Requires a host/HPC CUDA 12.x toolkit (nvcc) with GCC <= 13 on a GPU node.
+torch==2.4.0
+torchvision==0.19.0
+numpy==1.26.4
+setuptools<81
+
+# Local custom CUDA extensions
+# Required only for: TransNeXt (swattention), InternImage (DCNv3), VMamba/MSVMamba (selective_scan_cuda_oflex), VRWKV (bi_wkv)
+./robdet/models/backbones/transnext/swattention_extension
+./robdet/models/backbones/intern_image/ops_dcnv3
+./robdet/models/backbones/vmamba/selective_scan
+./robdet/models/backbones/vision_rwkv/base/cuda_new

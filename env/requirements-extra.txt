@@ -1,0 +1,16 @@
+--find-links https://whl.natten.org/old
+--only-binary natten
+
+# Keep core stack pinned so installing extras never upgrades torch, numpy, or setuptools
+# Install with: uv pip install --torch-backend=cu121 -r env/requirements-extra.txt
+torch==2.4.0
+torchvision==0.19.0
+numpy==1.26.4
+setuptools<81
+
+# Optional prebuilt CUDA wheels (Python 3.11, Linux x86_64, PyTorch 2.4, CUDA 12.1; no nvcc required)
+# Required only for: NAT, DiNAT, DAT++, Vim
+natten==0.17.4+torch240cu121
+causal-conv1d @ https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.5.0.post8/causal_conv1d-1.5.0.post8%2Bcu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
+mamba-ssm @ https://github.com/state-spaces/mamba/releases/download/v2.2.4/mamba_ssm-2.2.4%2Bcu12torch2.4cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
+transformers==4.50.2
