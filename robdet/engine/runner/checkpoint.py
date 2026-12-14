@@ -1,5 +1,4 @@
 import os
-import os.path as osp
 import logging
 from contextlib import contextmanager
 from pathlib import Path
@@ -34,6 +33,7 @@ from torch.utils.model_zoo import load_url
 #
 # Solution 1 would be numpy version independent but requires to hard code conversions or a recursive scan.
 # We therefore go with Solution 2 for now.
+# UPDATE: We switched to Solution 3 (via _trusted_local_resume_checkpoint below) so builtins.getattr is not added globally.
 # see: https://pytorch.org/docs/stable/notes/serialization.html#torch.serialization.add_safe_globals
 #
 # NOTE: numpy requirements have been found iteratively with:
@@ -93,11 +93,32 @@ def _trusted_local_resume_checkpoint(filename):
     prev = _TRUSTED_LOCAL_RESUME_PATH
     path_str = str(filename)
     if '://' not in path_str:
-        _TRUSTED_LOCAL_RESUME_PATH = osp.realpath(osp.expanduser(path_str))
+        _TRUSTED_LOCAL_RESUME_PATH = str(Path(path_str).expanduser().resolve())
     try:
         yield
     finally:
         _TRUSTED_LOCAL_RESUME_PATH = prev
+
+
+def _get_checkpoint_dir(model_dir=None) -> Path:
+    """Return the resolved local checkpoint cache directory."""
+    if model_dir is not None:
+        return Path(model_dir).expanduser().resolve()
+    return (Path(torch.hub.get_dir()) / 'checkpoints').expanduser().resolve()
+
+
+def _normalize_checkpoint_format(checkpoint):
+    """Normalize legacy {'model': ...} or Detectron2 {'model_state': ...} dicts to {'state_dict': ...}."""
+    if isinstance(checkpoint, dict):
+        if 'model' in checkpoint:
+            print_log("Converting legacy checkpoint format to new format ('model' -> 'state_dict')",
+                      logger='current', level=logging.INFO)
+            return dict(state_dict=checkpoint['model'])
+        if 'model_state' in checkpoint:
+            print_log("Converting d2 checkpoint format to new format ('model_state' -> 'state_dict')",
+                      logger='current', level=logging.INFO)
+            return dict(state_dict=checkpoint['model_state'])
+    return checkpoint
 
 
 def _normalize_safetensors_device(map_location):
@@ -111,33 +132,24 @@ def _normalize_safetensors_device(map_location):
     return 'cpu'
 
 
-def _load_safetensors_checkpoint(filename, map_location=None):
+def _load_safetensors_checkpoint(path: Path, map_location=None):
     """Load a .safetensors checkpoint into MMEngine's {'state_dict': ...} format."""
     try:
         from safetensors import safe_open
-        from safetensors.torch import load_file
     except ImportError as exc:
         raise ImportError(
             "safetensors is required to load .safetensors checkpoints. "
             "Install it with: uv pip install safetensors"
         ) from exc
 
-    filename = osp.expanduser(str(filename))
-    if not osp.isfile(filename):
-        raise FileNotFoundError(f'{filename} can not be found.')
-
     device = _normalize_safetensors_device(map_location)
-    state_dict = load_file(filename, device=device)
-
-    meta = None
-    with safe_open(filename, framework='pt', device='cpu') as f:
+    with safe_open(str(path), framework='pt', device=device) as f:
+        state_dict = {k: f.get_tensor(k) for k in f.keys()}
         raw_meta = f.metadata()
-        if raw_meta:
-            meta = dict(raw_meta)
 
     checkpoint = dict(state_dict=state_dict)
-    if meta is not None:
-        checkpoint['meta'] = meta
+    if raw_meta:
+        checkpoint['meta'] = dict(raw_meta)
     return checkpoint
 
 
@@ -147,46 +159,36 @@ def load_from_safer_local(filename, map_location):
        NOTE: similar to default method but uses weights_only=True (and supports .safetensors)
 
     Args:
-        filename (str): local checkpoint file path
+        filename (str | Path): local checkpoint file path
         map_location (str, optional): Same as :func:`torch.load`.
 
     Returns:
         dict or OrderedDict: The loaded checkpoint.
     """
-    filename = osp.expanduser(str(filename))
-    if not osp.isfile(filename):
-        raise FileNotFoundError(f'{filename} can not be found.')
+    path = Path(filename).expanduser()
+    if not path.is_file():
+        raise FileNotFoundError(f'{path} can not be found.')
 
-    if filename.endswith('.safetensors'):
-        return _load_safetensors_checkpoint(filename, map_location=map_location)
+    if path.suffix == '.safetensors':
+        return _load_safetensors_checkpoint(path, map_location=map_location)
 
-    resolved_filename = osp.realpath(filename)
+    resolved_filename = str(path.resolve())
     if _TRUSTED_LOCAL_RESUME_PATH is not None and resolved_filename == _TRUSTED_LOCAL_RESUME_PATH:
-        checkpoint = torch.load(filename, map_location=map_location, weights_only=False)
+        checkpoint = torch.load(str(path), map_location=map_location, weights_only=False)
     else:
         try:
-            checkpoint = torch.load(filename, map_location=map_location, weights_only=True)
+            checkpoint = torch.load(str(path), map_location=map_location, weights_only=True)
         except Exception as exc:
             if 'builtins.getattr' in str(exc):
                 raise RuntimeError(
-                    f"Failed to load '{filename}' under weights_only=True because it requires "
+                    f"Failed to load '{path}' under weights_only=True because it requires "
                     f"'builtins.getattr' (typical of full MMEngine training checkpoints containing "
                     f"message_hub/HistoryBuffer). For inference/evaluation, export the checkpoint's "
                     f"'state_dict' to a .safetensors file; for resuming a local training run, use `--resume`."
                 ) from exc
             raise
 
-    # convert legacy format { 'model': ...} to { 'state_dict': ...}
-    if 'model' in checkpoint.keys():
-        print_log("Converting legacy checkpoint format to new format ('model' -> 'state_dict')", logger='current', level=logging.INFO)
-        checkpoint = dict(state_dict=checkpoint['model'])
-
-    # convert d2 format { 'model_state': ...} to { 'state_dict': ...}
-    if 'model_state' in checkpoint.keys():
-        print_log("Converting d2 checkpoint format to new format ('model_state' -> 'state_dict')", logger='current', level=logging.INFO)
-        checkpoint = dict(state_dict=checkpoint['model_state'])
-
-    return checkpoint
+    return _normalize_checkpoint_format(checkpoint)
 
 
 @CheckpointLoader.register_scheme(prefixes=('http://', 'https://'), force=True)
@@ -194,78 +196,97 @@ def load_from_safer_http(filename,
                          map_location=None,
                          model_dir=None,
                          progress=os.isatty(0)):
-    """load checkpoint through HTTP or HTTPS scheme path. In distributed
-    setting, this function only download checkpoint at local rank 0.
-    NOTE: similar to default method but uses check_hash=True and weights_only=True
+    """Load checkpoint over HTTPS (rejects insecure HTTP). In distributed
+    setting, downloads on rank 0 first. Uses check_hash=True and weights_only=True
+    (or direct safetensors loading for .safetensors URLs).
 
-    Args:
-        filename (str): checkpoint file path with modelzoo or
-            torchvision prefix
-        map_location (str, optional): Same as :func:`torch.load`.
-        model_dir (string, optional): directory in which to save the object,
-            Defaults to None
-
-    Returns:
-        dict or OrderedDict: The loaded checkpoint.
+    Note: ``http://`` is kept in ``prefixes`` intentionally so MMEngine's unsafe
+    default HTTP handler is overridden and rejected rather than falling through.
     """
-    # allow re-naming of a downloaded file:
-    # if url contains, :: and download_url::new_name was set, use new_name as file_name, else use
-    # default from url, named filename here...
-    file_name = None  # default, file will be named based on url (filename)
+    if filename.startswith('http://'):
+        raise ValueError(f"Insecure 'http://' checkpoint URLs are not allowed (use 'https://'): {filename}")
+
+    # Optional download rename syntax: "<url>::<new_name>"
+    file_name = None
     if '::' in filename and filename.split('::')[-1] != '':
         filename, file_name = filename.split('::')
 
-    # Support direct HTTP(S) .safetensors URLs (without going through torch.load)
+    rank, world_size = get_dist_info()
+
+    # Direct HTTPS .safetensors URLs (bypasses torch.load completely)
     url_path = filename.split('?', 1)[0]
     if url_path.endswith('.safetensors') or (file_name is not None and file_name.endswith('.safetensors')):
-        if model_dir is None:
-            hub_dir = torch.hub.get_dir()
-            model_dir = osp.join(hub_dir, 'checkpoints')
-        os.makedirs(model_dir, exist_ok=True)
-        cached_name = file_name or osp.basename(url_path)
-        cached_file = osp.join(model_dir, cached_name)
-        rank, world_size = get_dist_info()
-        if rank == 0 and not osp.exists(cached_file):
+        ckpt_dir = _get_checkpoint_dir(model_dir)
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        cached_file = ckpt_dir / (file_name or Path(url_path).name)
+        if rank == 0 and not cached_file.exists():
             print_log(f'Downloading safetensors checkpoint: "{filename}" to {cached_file}',
                       logger='current', level=logging.INFO)
-            torch.hub.download_url_to_file(filename, cached_file, progress=progress)
+            tmp_file = cached_file.with_suffix(cached_file.suffix + '.tmp')
+            try:
+                torch.hub.download_url_to_file(filename, str(tmp_file), progress=progress)
+                tmp_file.replace(cached_file)
+            finally:
+                tmp_file.unlink(missing_ok=True)
         if world_size > 1:
             torch.distributed.barrier()
-        return _load_safetensors_checkpoint(cached_file, map_location=map_location)
+        return load_from_safer_local(cached_file, map_location)
 
-    rank, world_size = get_dist_info()
+    load_kwargs = dict(
+        model_dir=str(_get_checkpoint_dir(model_dir)) if model_dir is not None else None,
+        map_location=map_location,
+        progress=progress,
+        check_hash=True,
+        file_name=file_name,
+        weights_only=True,
+    )
     if rank == 0:
-        checkpoint = load_url(
-            filename,
-            model_dir=model_dir,
-            map_location=map_location,
-            progress=progress,
-            check_hash=True,
-            file_name=file_name,
-            weights_only=True)
+        checkpoint = load_url(filename, **load_kwargs)
     if world_size > 1:
         torch.distributed.barrier()
         if rank > 0:
-            checkpoint = load_url(
-                filename,
-                model_dir=model_dir,
-                map_location=map_location,
-                progress=progress,
-                check_hash=True,
-                file_name=file_name,
-                weights_only=True)
+            checkpoint = load_url(filename, **load_kwargs)
 
-    # convert legacy format { 'model': ...} to { 'state_dict': ...}
-    if 'model' in checkpoint.keys():
-        print_log("Converting legacy checkpoint format to new format ('model' -> 'state_dict')", logger='current', level=logging.INFO)
-        checkpoint = dict(state_dict=checkpoint['model'])
+    return _normalize_checkpoint_format(checkpoint)
 
-    # convert d2 format { 'model_state': ...} to { 'state_dict': ...}
-    if 'model_state' in checkpoint.keys():
-        print_log("Converting d2 checkpoint format to new format ('model_state' -> 'state_dict')", logger='current', level=logging.INFO)
-        checkpoint = dict(state_dict=checkpoint['model_state'])
 
-    return checkpoint
+@CheckpointLoader.register_scheme(prefixes='hf://', force=True)
+def load_from_huggingface(filename,
+                          map_location=None,
+                          model_dir=None):
+    """Load a checkpoint from Hugging Face Hub via ``hf://`` URI (DDP rank-0 safe).
+
+    Supported formats:
+        - ``hf://<model_id>`` (resolved via ``robdet/hub/manifest.json``)
+        - ``hf://<owner>/<repo>/<path/to/file.safetensors>``
+        - ``hf://<owner>/<repo>@<revision>/<path/to/file.safetensors>``
+    """
+    try:
+        from huggingface_hub import hf_hub_download
+    except ImportError as exc:
+        raise ImportError(
+            "huggingface_hub is required to load 'hf://' checkpoints. "
+            "Install it with: uv pip install huggingface_hub"
+        ) from exc
+    from robdet.hub import parse_hf_uri
+
+    repo_id, repo_file, revision = parse_hf_uri(filename)
+    dl_kwargs = dict(
+        repo_id=repo_id,
+        filename=repo_file,
+        revision=revision,
+        cache_dir=str(Path(model_dir).expanduser().resolve()) if model_dir is not None else None,
+    )
+
+    rank, world_size = get_dist_info()
+    if rank == 0:
+        local_path = hf_hub_download(**dl_kwargs)
+    if world_size > 1:
+        torch.distributed.barrier()
+        if rank > 0:
+            local_path = hf_hub_download(**dl_kwargs)
+
+    return load_from_safer_local(local_path, map_location)
 
 
 @CheckpointLoader.register_scheme(prefixes='gdrive://', force=True)
@@ -287,14 +308,8 @@ def load_from_safer_google_drive(filename,
     """
     gdrive_id, checkpoint_name, new_name = filename.replace('gdrive://', '').split('/')
 
-    if model_dir is None:
-        model_dir = os.environ.get('TORCH_HOME', None)
-    assert model_dir is not None, "model_dir is not defined and no TORCH_HOME environment variable found."
-    model_dir = Path(model_dir).expanduser().resolve() / 'hub' / 'checkpoints'
-    if new_name != '':
-        checkpoint_file = model_dir / new_name
-    else:
-        checkpoint_file = model_dir / checkpoint_name
+    ckpt_dir = _get_checkpoint_dir(model_dir)
+    checkpoint_file = ckpt_dir / (new_name or checkpoint_name)
 
     rank, world_size = get_dist_info()
     if rank == 0 and not checkpoint_file.exists():
@@ -302,21 +317,19 @@ def load_from_safer_google_drive(filename,
             import gdown
         except ImportError:
             raise ImportError("gdown is not installed. Please install it with 'pip install gdown'.")
-        model_dir.mkdir(parents=True, exist_ok=True)
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
         try:
-            gdown.download(id=gdrive_id, output=f"{str(model_dir)}/")  # gdown requires a trailing slash
+            gdown.download(id=gdrive_id, output=f"{ckpt_dir}/")  # gdown requires a trailing slash
         except Exception as e:
             raise RuntimeError(f"Download failed with error: {e}")
 
         if new_name != '':
             print_log(f"Renaming checkpoint from '{checkpoint_name}' to '{new_name}'", logger='current', level=logging.INFO)
-            download_file = model_dir / checkpoint_name
-            download_file.rename(checkpoint_file)
+            (ckpt_dir / checkpoint_name).rename(checkpoint_file)
     if world_size > 1:
         torch.distributed.barrier()
 
-    assert checkpoint_file.exists(), f"Checkpoint file {checkpoint_file} not found."
-    assert checkpoint_file.is_file(), f"Checkpoint file {checkpoint_file} is not a file."
+    assert checkpoint_file.is_file(), f"Checkpoint file {checkpoint_file} not found."
 
     if only_download:
         return str(checkpoint_file)
@@ -336,17 +349,14 @@ def load_from_safer_manual_download(filename,
     something like: /path/to/checkpoint.pth so the user knows which file to download.
     """
     download_url, checkpoint_info = filename.replace('manual://', '').split('::')
-    checkpoint_name = checkpoint_info.split('/')[-1]
+    checkpoint_name = Path(checkpoint_info).name
 
-    if model_dir is None:
-        hub_dir = torch.hub.get_dir()
-        model_dir = os.path.join(hub_dir, 'checkpoints')
-
-    checkpoint_file = Path(model_dir).expanduser().resolve() / checkpoint_name
-    assert checkpoint_file.exists() and checkpoint_file.is_file(), (
-        f"\nPlease download the checkpoint file manually from:" \
-        f"\n{download_url} ({checkpoint_info})" \
-        f"\nand save it to: {model_dir}!"
+    ckpt_dir = _get_checkpoint_dir(model_dir)
+    checkpoint_file = ckpt_dir / checkpoint_name
+    assert checkpoint_file.is_file(), (
+        f"\nPlease download the checkpoint file manually from:"
+        f"\n{download_url} ({checkpoint_info})"
+        f"\nand save it to: {ckpt_dir}!"
     )
 
     return load_from_safer_local(checkpoint_file, map_location)
