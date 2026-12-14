@@ -147,6 +147,70 @@ FRAMEWORK_EXPLORATION: List[Tuple[str, str]] = [
     ("conditional_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Conditional DETR"),
 ]
 
+# Appendix Scale Exploration table order (28 Mask R-CNN models, grouped by backbone family)
+SCALE_EXPLORATION: List[Tuple[str, str, str]] = [
+    ("mask_rcnn_vitdet_l_sfp_fb_mae_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-L", "MAE"),
+    ("mask_rcnn_vitdet_b_sfp_fb_mae_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-B", "MAE"),
+    ("mask_rcnn_vitdet_s_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S", "SL"),
+    ("mask_rcnn_mvit_v2_l_fpn_fb_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MViT-v2-L", "IN21K"),
+    ("mask_rcnn_mvit_v2_b_fpn_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MViT-v2-B", "SL"),
+    ("mask_rcnn_mvit_v2_t_fpn_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MViT-v2-T", "SL"),
+    ("mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-B", "SL"),
+    ("mask_rcnn_transnext_t_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T", "SL"),
+    ("mask_rcnn_convnext_v2_l_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-v2-L", "FCMAE"),
+    ("mask_rcnn_convnext_v2_b_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-v2-B", "FCMAE"),
+    ("mask_rcnn_convnext_v2_t_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-v2-T", "FCMAE"),
+    ("mask_rcnn_smt_l_sbn_fpn_smt_in22k_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "SMT-L", "IN21K"),
+    ("mask_rcnn_smt_s_sbn_fpn_smt_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "SMT-S", "SL"),
+    ("mask_rcnn_biformer_b_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "BiFormer-B", "SL"),
+    ("mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "BiFormer-S", "SL"),
+    ("mask_rcnn_vssm_b_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "VMamba-B", "SL"),
+    ("mask_rcnn_vssm_t_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "VMamba-T", "SL"),
+    ("mask_rcnn_intern_image_b_fpn_hf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "InternImage-B", "SL"),
+    ("mask_rcnn_intern_image_t_fpn_hf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "InternImage-T", "SL"),
+    ("mask_rcnn_cswin_b_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "CSWin-B", "SL"),
+    ("mask_rcnn_cswin_t_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "CSWin-T", "SL"),
+    ("mask_rcnn_caformer_b36_fpn_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x_amp", "CAFormer-B36", "SL"),
+    ("mask_rcnn_caformer_s18_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_2", "CAFormer-S18", "SL"),
+    ("mask_rcnn_maxvit_s_w28_sbn_fpn_tf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MaxViT-S", "SL"),
+    ("mask_rcnn_maxvit_t_w28_sbn_fpn_tf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MaxViT-T", "SL"),
+    ("mask_rcnn_r152_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-152", "SL"),
+    ("mask_rcnn_r101_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-101", "SL"),
+    ("mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-50", "SL"),
+]
+
+# 5x5 Backbone x Framework grid (1x LSJ) + 3x Align-DETR + TransNeXt-B, grouped by backbone
+BACKBONE_X_FRAMEWORK: List[Tuple[str, str, str, str]] = [
+    ("align_detr_transnext_b_cm_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "TransNeXt-B", "Align-DETR", "3x"),
+    ("align_detr_transnext_b_cm_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "TransNeXt-B", "Align-DETR", "1x"),
+    ("ddq_detr_5ds_transnext_b_cm_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "TransNeXt-B", "DDQ-DETR", "1x"),
+    ("deta_transnext_b_cm_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "TransNeXt-B", "DETA", "1x"),
+    ("mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_1x_amp", "TransNeXt-B", "Mask R-CNN", "1x"),
+    ("diffusiondet_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "TransNeXt-B", "DiffusionDet", "1x"),
+    ("align_detr_5ds_caformer_b36_cm_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CAFormer-B36", "Align-DETR", "1x"),
+    ("ddq_detr_5ds_caformer_b36_cm_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CAFormer-B36", "DDQ-DETR", "1x"),
+    ("deta_caformer_b36_cm_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CAFormer-B36", "DETA", "1x"),
+    ("diffusiondet_caformer_b36_fpn_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CAFormer-B36", "DiffusionDet", "1x"),
+    ("mask_rcnn_caformer_b36_fpn_sa_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x_amp", "CAFormer-B36", "Mask R-CNN", "1x"),
+    ("align_detr_5ds_cswin_b_cm_ms_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CSWin-B", "Align-DETR", "1x"),
+    ("ddq_detr_5ds_cswin_b_cm_ms_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CSWin-B", "DDQ-DETR", "1x"),
+    ("deta_cswin_b_cm_ms_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "CSWin-B", "DETA", "1x"),
+    ("mask_rcnn_cswin_b_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_1x_amp", "CSWin-B", "Mask R-CNN", "1x"),
+    ("diffusiondet_cswin_b_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "CSWin-B", "DiffusionDet", "1x"),
+    ("ddq_detr_5ds_biformer_s_sbn_cm_bi_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "BiFormer-S", "DDQ-DETR", "1x"),
+    ("align_detr_5ds_biformer_s_sbn_cm_bi_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "BiFormer-S", "Align-DETR", "1x"),
+    ("deta_biformer_s_sbn_cm_bi_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "BiFormer-S", "DETA", "1x"),
+    ("mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_1x_amp", "BiFormer-S", "Mask R-CNN", "1x"),
+    ("diffusiondet_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "BiFormer-S", "DiffusionDet", "1x"),
+    ("ddq_detr_5ds_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "ResNet-50", "DDQ-DETR", "1x"),
+    ("align_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "ResNet-50", "Align-DETR", "1x"),
+    ("deta_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_1x", "ResNet-50", "DETA", "1x"),
+    ("diffusiondet_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "ResNet-50", "DiffusionDet", "1x"),
+    ("mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "ResNet-50", "Mask R-CNN", "1x"),
+]
+
+ALL_STUDIES = ("backbone_exploration", "framework_exploration", "scale_exploration", "backbone_x_framework")
+
 CSV_METRICS: Dict[str, List[Tuple[str, str, float]]] = {
     "ms_coco": [
         ("bbox_ap", "val.se_800.val.ms-coco.bbox.AP", 100.0),
@@ -202,30 +266,54 @@ DATASET_TERMS = (
 
 
 def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
-    """Build ordered run specs from the selected paper studies (canonical folder = first study)."""
+    """Build ordered run specs from the selected paper studies."""
     catalog: Dict[str, Dict[str, Any]] = {}
 
-    def _add(run_name: str, study: str, display: str, init: Optional[str] = None) -> None:
+    def _add(
+        run_name: str,
+        study: str,
+        order_idx: int,
+        display: str,
+        init: Optional[str] = None,
+        extra: Optional[Dict[str, str]] = None,
+    ) -> None:
         if run_name not in catalog:
             catalog[run_name] = {
                 "canonical_study": study,
                 "paper_studies": [study],
+                "study_order": {study: order_idx},
                 "display_names": {study: display},
                 "init": init,
             }
         else:
             if study not in catalog[run_name]["paper_studies"]:
                 catalog[run_name]["paper_studies"].append(study)
+            catalog[run_name]["study_order"][study] = order_idx
             catalog[run_name]["display_names"][study] = display
             if init and not catalog[run_name]["init"]:
                 catalog[run_name]["init"] = init
+        if extra:
+            catalog[run_name].update(extra)
 
     if "backbone_exploration" in studies:
-        for rn, disp, init in BACKBONE_EXPLORATION:
-            _add(rn, "backbone_exploration", disp, init=init)
+        for i, (rn, disp, init) in enumerate(BACKBONE_EXPLORATION, 1):
+            _add(rn, "backbone_exploration", i, disp, init=init)
     if "framework_exploration" in studies:
-        for rn, disp in FRAMEWORK_EXPLORATION:
-            _add(rn, "framework_exploration", disp)
+        for i, (rn, disp) in enumerate(FRAMEWORK_EXPLORATION, 1):
+            _add(rn, "framework_exploration", i, disp)
+    if "scale_exploration" in studies:
+        for i, (rn, disp, init) in enumerate(SCALE_EXPLORATION, 1):
+            _add(rn, "scale_exploration", i, disp, init=init)
+    if "backbone_x_framework" in studies:
+        for i, (rn, bb_disp, fw_disp, sched_lbl) in enumerate(BACKBONE_X_FRAMEWORK, 1):
+            _add(
+                rn,
+                "backbone_x_framework",
+                i,
+                f"{fw_disp} + {bb_disp}",
+                init="SL",
+                extra={"backbone_display": bb_disp, "framework_display": fw_disp, "schedule_label": sched_lbl},
+            )
     return catalog
 
 
@@ -386,7 +474,7 @@ def infer_licensing(run_name: str) -> Dict[str, Any]:
         restricted = True
     elif "diffusiondet" in low:
         code_lic = eff_lic = "CC-BY-NC-4.0"
-        weights_init_lic = "BSD-3-Clause (TorchVision)"
+        weights_init_lic = "BSD-3-Clause (TorchVision)" if "_r50_" in low else "Apache-2.0 / MIT"
         restricted = True
     elif "solo_v2" in low:
         code_lic = eff_lic = "Academic 2-Clause BSD (Non-Commercial)"
@@ -423,7 +511,8 @@ def build_record(
     wandb_urls: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Build the canonical manifest record for ``run_name`` (prior to filling file sha256/size)."""
-    wandb_exp = (csv_row.get("experiment") or "").strip() or spec["canonical_study"]
+    default_exp = "scale_exploration" if spec["canonical_study"] == "backbone_x_framework" else spec["canonical_study"]
+    wandb_exp = (csv_row.get("experiment") or "").strip() or default_exp
     complexity = lookup_complexity(csv_row, complexities)
 
     metrics: Dict[str, Dict[str, Optional[float]]] = {}
@@ -436,23 +525,29 @@ def build_record(
     if metrics["ms_coco"].get("bbox_ap") is None:
         raise RuntimeError(f"Missing ms-coco bbox AP in results CSV for '{run_name}'")
 
+    meta_dict: Dict[str, Any] = {
+        "run_name": run_name,
+        "experiment": wandb_exp,
+        "paper_studies": spec["paper_studies"],
+        "study_order": spec["study_order"],
+        "display_names": spec["display_names"],
+        "init": spec.get("init") or "SL",
+        "wandb_url": (wandb_urls or {}).get(run_name),
+        "framework": csv_row.get("framework", ""),
+        "backbone": csv_row.get("backbone", ""),
+        "neck": csv_row.get("neck", ""),
+        "optimizer": csv_row.get("optimizer", ""),
+        "iter": int(float(csv_row["iter"])) if csv_row.get("iter") else None,
+        "seen_images": int(float(csv_row["seen_images"])) if csv_row.get("seen_images") else None,
+    }
+    for extra_key in ("backbone_display", "framework_display", "schedule_label"):
+        if spec.get(extra_key):
+            meta_dict[extra_key] = spec[extra_key]
+
     return {
         "filename": f"checkpoints/{wandb_exp}/{run_name}.safetensors",
         "config": cfg,
-        "metadata": {
-            "run_name": run_name,
-            "experiment": wandb_exp,
-            "paper_studies": spec["paper_studies"],
-            "display_names": spec["display_names"],
-            "init": spec.get("init") or "SL",
-            "wandb_url": (wandb_urls or {}).get(run_name),
-            "framework": csv_row.get("framework", ""),
-            "backbone": csv_row.get("backbone", ""),
-            "neck": csv_row.get("neck", ""),
-            "optimizer": csv_row.get("optimizer", ""),
-            "iter": int(float(csv_row["iter"])) if csv_row.get("iter") else None,
-            "seen_images": int(float(csv_row["seen_images"])) if csv_row.get("seen_images") else None,
-        },
+        "metadata": meta_dict,
         "complexity": complexity,
         "licensing": infer_licensing(run_name),
         "metrics": metrics,
@@ -1018,9 +1113,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wandb-urls", type=str, default=None, help="Optional wandb_urls.json mapping run_name -> URL.")
     parser.add_argument("--out-dir", type=str, required=True, help="Output / export directory for HF staging.")
     parser.add_argument(
-        "--studies", nargs="+", default=["backbone_exploration", "framework_exploration"],
-        choices=["backbone_exploration", "framework_exploration"],
-        help="Paper studies to export (default: both = 76 unique models).",
+        "--studies", nargs="+", default=list(ALL_STUDIES),
+        choices=list(ALL_STUDIES),
+        help="Paper studies to export (default: all 4 main studies = 118 unique models).",
     )
     parser.add_argument("--runs", nargs="+", default=None, help="Optional subset of run_names (e.g., for smoke testing).")
     parser.add_argument("--repo-id", type=str, default="JohannesTheo/robust-detection-baselines", help="HF repo ID.")

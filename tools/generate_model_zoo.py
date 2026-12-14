@@ -82,13 +82,21 @@ Unless listed in the restricted table below, checkpoints released here are provi
 
 
 def _study_entries(manifest: Dict[str, Any], study: str) -> List[Tuple[str, Dict[str, Any]]]:
-    """Return manifest entries belonging to ``study``, sorted by MS-COCO bbox AP descending."""
+    """Return manifest entries belonging to ``study`` in paper table order."""
     items = [
         (model_id, entry)
         for model_id, entry in manifest.get("models", {}).items()
         if study in entry.get("metadata", {}).get("paper_studies", [])
     ]
-    items.sort(key=lambda kv: (_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0), reverse=True)
+    if study in ("scale_exploration", "backbone_x_framework"):
+        items.sort(
+            key=lambda kv: (
+                kv[1].get("metadata", {}).get("study_order", {}).get(study, 10**9),
+                -(_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0),
+            )
+        )
+    else:
+        items.sort(key=lambda kv: (_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0), reverse=True)
     return items
 
 
@@ -98,14 +106,15 @@ def render_study_table(
     repo_id: str,
     link_mode: str = "hf",
 ) -> str:
-    """Render a Backbone or Framework Exploration markdown table.
+    """Render a paper study markdown table.
 
     ``link_mode``:
         - ``"hf"``: relative ``[ckpt](checkpoints/...)`` + full GitHub config links.
         - ``"github"``: full HF ``blob/main`` checkpoint links + relative ``../configs/models/...`` links.
     """
-    is_backbone = study == "backbone_exploration"
-    baseline_display = "ResNet-50" if is_backbone else "Mask R-CNN"
+    is_backbone = study in ("backbone_exploration", "scale_exploration")
+    is_combo = study == "backbone_x_framework"
+    baseline_display = "ResNet-50" if is_backbone else ("Mask R-CNN" if study == "framework_exploration" else None)
 
     # Best rounded 1dp value per metric column (for bolding)
     best: Dict[Tuple[str, str], Optional[float]] = {}
@@ -113,11 +122,15 @@ def render_study_table(
         vals = [round(float(v), 1) for _, e in entries if (v := _get_metric(e, bench, key)) is not None]
         best[(bench, key)] = max(vals) if vals else None
 
-    headers = ["W&B", "HF", "#", "Backbone" if is_backbone else "Framework"]
-    align = [":---:", ":---:", "---:", "---"]
-    if is_backbone:
-        headers.append("Init")
-        align.append(":---:")
+    if is_combo:
+        headers = ["W&B", "HF", "#", "Backbone", "Framework", "Sched"]
+        align = [":---:", ":---:", "---:", "---", "---", ":---:"]
+    else:
+        headers = ["W&B", "HF", "#", "Backbone" if is_backbone else "Framework"]
+        align = [":---:", ":---:", "---:", "---"]
+        if is_backbone:
+            headers.append("Init")
+            align.append(":---:")
     for _, _, col_hdr in METRIC_COLS:
         headers.append(col_hdr)
         align.append("---:")
@@ -133,8 +146,6 @@ def render_study_table(
         meta = entry.get("metadata", {})
         cfg = entry.get("config", {})
         display_names = meta.get("display_names", {})
-        name = display_names.get(study) or meta.get("display_name") or meta.get("run_name", "")
-        name_cell = f"**{name}** *(Baseline)*" if name == baseline_display else name
 
         wandb_url = meta.get("wandb_url")
         wb_cell = f"[run]({wandb_url})" if wandb_url else "—"
@@ -147,9 +158,19 @@ def render_study_table(
             hf_cell = f"[ckpt](https://huggingface.co/{repo_id}/blob/main/{filename})"
             cfg_cell = f"[cfg](../configs/models/{cfg['model']})"
 
-        row = [wb_cell, hf_cell, str(idx), name_cell]
-        if is_backbone:
-            row.append(meta.get("init", "SL"))
+        if is_combo:
+            bb_name = meta.get("backbone_display") or meta.get("backbone", "")
+            fw_name = meta.get("framework_display") or meta.get("framework", "")
+            sched_lbl = meta.get("schedule_label") or ("1x" if "1x" in cfg.get("schedule", "") else "3x")
+            if sched_lbl == "3x":
+                bb_name, fw_name, sched_lbl = f"**{bb_name}**", f"**{fw_name}**", "**3x**"
+            row = [wb_cell, hf_cell, str(idx), bb_name, fw_name, sched_lbl]
+        else:
+            name = display_names.get(study) or meta.get("display_name") or meta.get("run_name", "")
+            name_cell = f"**{name}** *(Baseline)*" if baseline_display and name == baseline_display else name
+            row = [wb_cell, hf_cell, str(idx), name_cell]
+            if is_backbone:
+                row.append(meta.get("init", "SL"))
 
         for bench, key, _ in METRIC_COLS:
             val = _get_metric(entry, bench, key)
@@ -179,6 +200,8 @@ def generate_hf_card(manifest: Dict[str, Any], out_path: Path) -> None:
     total_models = len(manifest.get("models", {}))
     bb_entries = _study_entries(manifest, "backbone_exploration")
     fw_entries = _study_entries(manifest, "framework_exploration")
+    sc_entries = _study_entries(manifest, "scale_exploration")
+    cb_entries = _study_entries(manifest, "backbone_x_framework")
 
     # Pick a clean example run for the quickstart snippet
     example_id = "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x"
@@ -282,6 +305,28 @@ def generate_hf_card(manifest: Dict[str, Any], out_path: Path) -> None:
             "",
         ])
 
+    if sc_entries:
+        sc_noun = "Model" if len(sc_entries) == 1 else "Models"
+        sections.extend([
+            f"### Scale Exploration ({len(sc_entries)} {sc_noun} — Mask R-CNN, 3x LSJ)",
+            "",
+            render_study_table(sc_entries, "scale_exploration", repo_id=repo_id, link_mode="hf"),
+            "",
+            "*Grouped by backbone family (ordered as in the paper Appendix). Init: `SL` = ImageNet-1K supervised, `IN21K` = ImageNet-21K supervised, `MAE` = Masked Autoencoder, `FCMAE` = ConvNeXt-v2 FCMAE.*",
+            "",
+        ])
+
+    if cb_entries:
+        cb_noun = "Model" if len(cb_entries) == 1 else "Models"
+        sections.extend([
+            f"### Backbone × Framework Combinations ({len(cb_entries)} {cb_noun} — 5×5 Grid 1x LSJ + 3x Align-DETR + TransNeXt-B)",
+            "",
+            render_study_table(cb_entries, "backbone_x_framework", repo_id=repo_id, link_mode="hf"),
+            "",
+            "*Grouped by backbone: 5×5 backbone × framework combinations trained with 1x LSJ, plus Align-DETR + TransNeXt-B trained with 3x LSJ.*",
+            "",
+        ])
+
     ckpt_dirs = sorted({
         Path(e["filename"]).parent.name
         for e in manifest.get("models", {}).values()
@@ -335,17 +380,18 @@ def generate_hf_card(manifest: Dict[str, Any], out_path: Path) -> None:
     out_path.write_text("\n".join(sections), encoding="utf-8")
 
 
-def _replace_hf_column_in_markdown(md_path: Path, ckpt_url_by_cfg: Dict[str, str]) -> int:
-    """Replace ``| soon |`` (or an existing ``| [ckpt](...) |``) on rows whose config path matches."""
+def _replace_hf_column_in_markdown(md_path: Path, ckpt_url_by_wandb: Dict[str, str]) -> int:
+    """Replace ``| soon |`` (or an existing ``| [ckpt](...) |``) on rows matched by unique W&B run URL."""
     hf_cell_pat = re.compile(r"\|\s*(?:soon|\[ckpt\]\([^)]+\))\s*\|")
+    wb_pat = re.compile(r"\[run\]\((https://wandb\.ai/[^)]+)\)")
     lines = md_path.read_text(encoding="utf-8").splitlines()
     updated = 0
     new_lines: List[str] = []
     for line in lines:
         if line.startswith("|") and hf_cell_pat.search(line):
-            m = re.search(r"configs/models/([^\s)]+\.py)", line)
-            if m and m.group(1) in ckpt_url_by_cfg:
-                new_line = hf_cell_pat.sub(f"| [ckpt]({ckpt_url_by_cfg[m.group(1)]}) |", line, count=1)
+            m = wb_pat.search(line)
+            if m and m.group(1) in ckpt_url_by_wandb:
+                new_line = hf_cell_pat.sub(f"| [ckpt]({ckpt_url_by_wandb[m.group(1)]}) |", line, count=1)
                 if new_line != line:
                     updated += 1
                 line = new_line
@@ -354,23 +400,106 @@ def _replace_hf_column_in_markdown(md_path: Path, ckpt_url_by_cfg: Dict[str, str
     return updated
 
 
+def _write_github_study_page(
+    manifest: Dict[str, Any],
+    study: str,
+    title: str,
+    intro: str,
+    footnote: str,
+    nav_links: str,
+    out_path: Path,
+) -> int:
+    """Generate a standalone GitHub ``model_zoo/<study>.md`` page from ``manifest.json``."""
+    entries = _study_entries(manifest, study)
+    if not entries:
+        return 0
+    repo_id = manifest.get("repo_id", "JohannesTheo/robust-detection-baselines")
+    table = render_study_table(entries, study, repo_id=repo_id, link_mode="github")
+    content = "\n".join([
+        f"# {title} ({len(entries)} Models)",
+        "",
+        nav_links,
+        "",
+        intro,
+        "",
+        table,
+        "",
+        footnote,
+        "",
+    ])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(content, encoding="utf-8")
+    return len(entries)
+
+
 def update_github_model_zoo(manifest: Dict[str, Any], repo_root: Path = REPO_ROOT) -> None:
-    """Update GitHub README.md and model_zoo/{backbones,frameworks}.md with live HF links."""
+    """Update GitHub README.md and model_zoo/*.md pages with live HF links."""
     repo_id = manifest.get("repo_id", "JohannesTheo/robust-detection-baselines")
     models = manifest.get("models", {})
 
-    # Map model config path -> HF blob URL (unique across all 76 Backbone & Framework runs)
-    ckpt_url_by_cfg: Dict[str, str] = {}
+    # Map unique per-run W&B URL -> HF blob URL (safe across 1x vs 3x / multi-seed runs sharing a config)
+    ckpt_url_by_wandb: Dict[str, str] = {}
     for entry in models.values():
-        cfg_model = entry.get("config", {}).get("model")
-        if cfg_model:
-            ckpt_url_by_cfg[cfg_model] = f"https://huggingface.co/{repo_id}/blob/main/{entry['filename']}"
+        wb_url = entry.get("metadata", {}).get("wandb_url")
+        if wb_url:
+            ckpt_url_by_wandb[wb_url] = f"https://huggingface.co/{repo_id}/blob/main/{entry['filename']}"
 
     for rel in ("README.md", "model_zoo/backbones.md", "model_zoo/frameworks.md"):
         p = repo_root / rel
         if p.is_file():
-            n = _replace_hf_column_in_markdown(p, ckpt_url_by_cfg)
+            n = _replace_hf_column_in_markdown(p, ckpt_url_by_wandb)
             print(f"  Updated {n} HF link(s) in {rel}")
+
+    n_sc = _write_github_study_page(
+        manifest=manifest,
+        study="scale_exploration",
+        title="Scale Exploration",
+        intro=(
+            f"All 28 scaling-ladder backbones trained with **Mask R-CNN** under aligned settings (**3x LSJ**, AdamW) "
+            f"and evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`), "
+            f"grouped by backbone family as in the paper Appendix. Per-run logs are linked on "
+            f"[Weights & Biases]({WANDB_PROJECT_URL}), and pretrained `.safetensors` checkpoints are hosted on "
+            f"[Hugging Face](https://huggingface.co/{repo_id})."
+        ),
+        footnote=(
+            "*Metrics follow the paper tables (`val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = "
+            "bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space). "
+            "Init: `SL` = ImageNet-1K supervised, `IN21K` = ImageNet-21K supervised, `MAE` = Masked Autoencoder, `FCMAE` = ConvNeXt-v2 FCMAE. "
+            "Params (M) and MACs (G) measured at 1024×1024 (896×896 for MaxViT-T).*"
+        ),
+        nav_links=(
+            "[← Back to README](../README.md#model-zoo) · "
+            "[Backbones (44)](backbones.md) · [Frameworks (33)](frameworks.md) · [Combinations (26)](combinations.md)"
+        ),
+        out_path=repo_root / "model_zoo" / "scale.md",
+    )
+    if n_sc:
+        print(f"  Generated model_zoo/scale.md ({n_sc} models)")
+
+    n_cb = _write_github_study_page(
+        manifest=manifest,
+        study="backbone_x_framework",
+        title="Backbone × Framework Combinations",
+        intro=(
+            f"5×5 backbone × framework combinations trained with **1x LSJ**, plus **Align-DETR + TransNeXt-B** "
+            f"trained with **3x LSJ**, evaluated under the shortest-edge 800 resize protocol "
+            f"(`1333×800`, logged as `val.se_800`) and grouped by backbone. Per-run logs are linked on "
+            f"[Weights & Biases]({WANDB_PROJECT_URL}), and pretrained `.safetensors` checkpoints are hosted on "
+            f"[Hugging Face](https://huggingface.co/{repo_id})."
+        ),
+        footnote=(
+            "*Metrics follow the paper tables (`val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = "
+            "bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space). "
+            "Params (M) and MACs (G) measured at 1024×1024 where profiled.*"
+        ),
+        nav_links=(
+            "[← Back to README](../README.md#model-zoo) · "
+            "[Backbones (44)](backbones.md) · [Frameworks (33)](frameworks.md) · [Scale (28)](scale.md)"
+        ),
+        out_path=repo_root / "model_zoo" / "combinations.md",
+    )
+    if n_cb:
+        print(f"  Generated model_zoo/combinations.md ({n_cb} models)")
 
 
 def main() -> None:
