@@ -92,9 +92,11 @@ class CocoMetric_RDB(BaseMetric):
 
         self.format_only = format_only
         if self.format_only:
-            assert outfile_prefix is not None, 'outfile_prefix must be not'
-            'None when format_only is True, otherwise the result files will'
-            'be saved to a temp directory which will be cleaned up at the end.'
+            assert outfile_prefix is not None, (
+                'outfile_prefix must not be None when format_only is True, '
+                'otherwise the result files will be saved to a temp directory '
+                'which will be cleaned up at the end.'
+            )
             outfile_prefix = Path(outfile_prefix).expanduser().resolve()
             assert outfile_prefix.exists() and outfile_prefix.is_dir(), f"'{outfile_prefix}' does not exist or is not a directory!"
         else:

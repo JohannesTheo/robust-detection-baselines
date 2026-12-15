@@ -107,6 +107,13 @@ def _get_checkpoint_dir(model_dir=None) -> Path:
     return (Path(torch.hub.get_dir()) / 'checkpoints').expanduser().resolve()
 
 
+def _safe_cache_path(ckpt_dir: Path, name: str) -> Path:
+    """Return ``ckpt_dir / name`` after ensuring ``name`` is a plain filename."""
+    if not name or '/' in name or '\\' in name or name in ('.', '..') or Path(name).name != name:
+        raise ValueError(f"Invalid checkpoint cache filename (must be a plain filename): {name!r}")
+    return ckpt_dir / name
+
+
 def _normalize_checkpoint_format(checkpoint):
     """Normalize legacy {'model': ...} or Detectron2 {'model_state': ...} dicts to {'state_dict': ...}."""
     if isinstance(checkpoint, dict):
@@ -209,7 +216,8 @@ def load_from_safer_http(filename,
     # Optional download rename syntax: "<url>::<new_name>"
     file_name = None
     if '::' in filename and filename.split('::')[-1] != '':
-        filename, file_name = filename.split('::')
+        filename, file_name = filename.split('::', 1)
+        _safe_cache_path(_get_checkpoint_dir(model_dir), file_name)
 
     rank, world_size = get_dist_info()
 
@@ -218,7 +226,7 @@ def load_from_safer_http(filename,
     if url_path.endswith('.safetensors') or (file_name is not None and file_name.endswith('.safetensors')):
         ckpt_dir = _get_checkpoint_dir(model_dir)
         ckpt_dir.mkdir(parents=True, exist_ok=True)
-        cached_file = ckpt_dir / (file_name or Path(url_path).name)
+        cached_file = _safe_cache_path(ckpt_dir, file_name or Path(url_path).name)
         if rank == 0 and not cached_file.exists():
             print_log(f'Downloading safetensors checkpoint: "{filename}" to {cached_file}',
                       logger='current', level=logging.INFO)
@@ -309,7 +317,8 @@ def load_from_safer_google_drive(filename,
     gdrive_id, checkpoint_name, new_name = filename.replace('gdrive://', '').split('/')
 
     ckpt_dir = _get_checkpoint_dir(model_dir)
-    checkpoint_file = ckpt_dir / (new_name or checkpoint_name)
+    downloaded_file = _safe_cache_path(ckpt_dir, checkpoint_name)
+    checkpoint_file = _safe_cache_path(ckpt_dir, new_name) if new_name else downloaded_file
 
     rank, world_size = get_dist_info()
     if rank == 0 and not checkpoint_file.exists():
@@ -325,7 +334,7 @@ def load_from_safer_google_drive(filename,
 
         if new_name != '':
             print_log(f"Renaming checkpoint from '{checkpoint_name}' to '{new_name}'", logger='current', level=logging.INFO)
-            (ckpt_dir / checkpoint_name).rename(checkpoint_file)
+            downloaded_file.rename(checkpoint_file)
     if world_size > 1:
         torch.distributed.barrier()
 

@@ -7,7 +7,8 @@ import_warnings = [
     (DeprecationWarning, '`TorchScript` support for functional optimizers is deprecated and will be removed in a future PyTorch release. Consider using the `torch.compile` optimizer instead.')
 ]
 @contextmanager
-def disabled_warnings(ignore_list=[]):
+def disabled_warnings(ignore_list=None):
+    ignore_list = ignore_list or []
     show = warnings.showwarning
     def discard(message, category, *args, **kwargs):
         for cat, msg in ignore_list:
@@ -15,8 +16,10 @@ def disabled_warnings(ignore_list=[]):
                 return
         show(message, category, *args, **kwargs)
     warnings.showwarning = discard
-    yield
-    warnings.showwarning = show
+    try:
+        yield
+    finally:
+        warnings.showwarning = show
 
 import argparse
 import multiprocessing.pool
@@ -198,14 +201,14 @@ def _empty(dir: Path):
     return len(list(dir.iterdir())) == 0
 
 
-def get_available_run_name(run_name):
+def get_available_run_name(work_dir, run_name):
 
-    if (Path(cfg.work_dir) / run_name).exists() and not _empty(Path(cfg.work_dir) / run_name):
+    if (Path(work_dir) / run_name).exists() and not _empty(Path(work_dir) / run_name):
         noa_run_name = run_name
-        new_run_name = get_unused_incremental_run_name(cfg.work_dir, run_name)  # e.g. run_name_1, etc. ...
+        new_run_name = get_unused_incremental_run_name(work_dir, run_name)  # e.g. run_name_1, etc. ...
         if is_main_process():
             logger: MMLogger = MMLogger.get_current_instance()
-            logger.warning(f"Searching in base work_dir: {cfg.work_dir}")
+            logger.warning(f"Searching in base work_dir: {work_dir}")
             logger.warning(f"Requested 'run_name' already exists  : {noa_run_name}")
             logger.warning(f"Switch to 'run_name' (next free inc.): {new_run_name}")
         run_name = new_run_name
@@ -756,7 +759,7 @@ def main(cfg: Config, eval_workers: multiprocessing.pool.Pool):
         cfg.work_dir = str(Path(cfg.work_dir) / cfg.run_name)
     else:
         # start a new run
-        cfg.run_name = get_available_run_name(cfg.run_name)
+        cfg.run_name = get_available_run_name(cfg.work_dir, cfg.run_name)
         cfg.work_dir = str(Path(cfg.work_dir) / cfg.run_name)
 
     # if format_only, save them to work_dir/run_name

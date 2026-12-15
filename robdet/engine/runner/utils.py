@@ -508,64 +508,67 @@ def _get_flops(model, data_loader, iterations=1, with_extra_ops=False):
 
     model.eval()
     _forward = model.forward
-    for idx, data_batch in enumerate(data_loader):
+    try:
+        for idx, data_batch in enumerate(data_loader):
 
-        if idx == iterations:
-            break
+            if idx == iterations:
+                break
 
-        # Exclude preprocessing from counting and capture image shapes
-        data = model.data_preprocessor(data_batch)
-        shape_info = {}
-        shape_info['ori_shape'] = data['data_samples'][0].ori_shape
-        shape_info['pad_shape'] = data['data_samples'][0].pad_shape
-        if hasattr(data['data_samples'][0], 'batch_input_shape'):
-            shape_info['pad_shape'] = data['data_samples'][0].batch_input_shape
-        shapes.append(shape_info)
+            # Exclude preprocessing from counting and capture image shapes
+            data = model.data_preprocessor(data_batch)
+            shape_info = {}
+            shape_info['ori_shape'] = data['data_samples'][0].ori_shape
+            shape_info['pad_shape'] = data['data_samples'][0].pad_shape
+            if hasattr(data['data_samples'][0], 'batch_input_shape'):
+                shape_info['pad_shape'] = data['data_samples'][0].batch_input_shape
+            shapes.append(shape_info)
 
-        # Count MACs and Activations, partial so FlopAnalyzer can just call model(x) - jit requires tensor inputs
-        model.forward = partial(_forward, data_samples=data['data_samples'])
+            # Count MACs and Activations, partial so FlopAnalyzer can just call model(x) - jit requires tensor inputs
+            model.forward = partial(_forward, data_samples=data['data_samples'])
 
-        flop_handler = FlopAnalyzer(model, data['inputs'])
-        activation_handler = ActivationAnalyzer(model, data['inputs'])
+            flop_handler = FlopAnalyzer(model, data['inputs'])
+            activation_handler = ActivationAnalyzer(model, data['inputs'])
 
-        # add extra counters if provided
-        if with_extra_ops:
-            flop_handler.set_op_handle(**EXTRA_SUPPORTED_FLOP_OPS)
-            activation_handler.set_op_handle(**EXTRA_SUPPORTED_ACT_OPS)
+            # add extra counters if provided
+            if with_extra_ops:
+                flop_handler.set_op_handle(**EXTRA_SUPPORTED_FLOP_OPS)
+                activation_handler.set_op_handle(**EXTRA_SUPPORTED_ACT_OPS)
 
-        # silence handler, we capture these below
-        for h in [flop_handler, activation_handler]:
-            h.uncalled_modules_warnings(False)
-            h.unsupported_ops_warnings(False)
+            # silence handler, we capture these below
+            for h in [flop_handler, activation_handler]:
+                h.uncalled_modules_warnings(False)
+                h.unsupported_ops_warnings(False)
 
-        # get macs
-        _f = flop_handler.by_module()
-        macs.append(dict([(m, _f[m]) for m in _get_relevant_modules(model)]))
-        if 'model' in macs[-1]: assert macs[-1][''] == macs[-1]['model']  # check for nested DETA wrapper
-        macs[-1]['model'] = macs[-1].pop('')
+            # get macs
+            _f = flop_handler.by_module()
+            macs.append(dict([(m, _f[m]) for m in _get_relevant_modules(model)]))
+            if 'model' in macs[-1]: assert macs[-1][''] == macs[-1]['model']  # check for nested DETA wrapper
+            macs[-1]['model'] = macs[-1].pop('')
 
-        # get activations
-        _a = activation_handler.by_module()
-        activations.append(dict([(m, _a[m]) for m in _get_relevant_modules(model)]))
-        if 'model' in activations[-1]: assert activations[-1][''] == activations[-1]['model']  # check for nested DETA wrapper
-        activations[-1]['model'] = activations[-1].pop('')
+            # get activations
+            _a = activation_handler.by_module()
+            activations.append(dict([(m, _a[m]) for m in _get_relevant_modules(model)]))
+            if 'model' in activations[-1]: assert activations[-1][''] == activations[-1]['model']  # check for nested DETA wrapper
+            activations[-1]['model'] = activations[-1].pop('')
 
-        # keep track of uncalled modules and ops
-        uncalled_modules.append({
-            'macs': list(flop_handler.uncalled_modules()),
-            'activations': list(activation_handler.uncalled_modules())
-        })
-        unsupported_ops.append({
-            'macs': flop_handler.unsupported_ops(),
-            'activations': activation_handler.unsupported_ops()
-        })
+            # keep track of uncalled modules and ops
+            uncalled_modules.append({
+                'macs': list(flop_handler.uncalled_modules()),
+                'activations': list(activation_handler.uncalled_modules())
+            })
+            unsupported_ops.append({
+                'macs': flop_handler.unsupported_ops(),
+                'activations': activation_handler.unsupported_ops()
+            })
 
-        #  Special FLOP counter for VRWKV
-        if 'VRWKV' in _backbone_name(model):
-            from ._flops_helper import get_addi_flops_vrwkv
-            addi_flops = get_addi_flops_vrwkv(model, input_shape=data['inputs'].shape[1:])
-            macs[-1]['backbone'] += addi_flops
-            macs[-1]['model'] += addi_flops
+            #  Special FLOP counter for VRWKV
+            if 'VRWKV' in _backbone_name(model):
+                from ._flops_helper import get_addi_flops_vrwkv
+                addi_flops = get_addi_flops_vrwkv(model, input_shape=data['inputs'].shape[1:])
+                macs[-1]['backbone'] += addi_flops
+                macs[-1]['model'] += addi_flops
+    finally:
+        model.forward = _forward
 
     # TODO: implement average
     #       makes only sense if shape inputs vary...
