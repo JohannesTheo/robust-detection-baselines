@@ -4,6 +4,10 @@
 
 5×5 backbone × framework combinations trained with **1x LSJ**, plus **Align-DETR + TransNeXt-B** trained with **3x LSJ**, evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`) and grouped by backbone. Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Backbone × Framework Combinations](../assets/figures/scaled_frameworks_2.png)
+
+*Compositional effect of the 5×5 backbone × framework combinations trained with a 1x (12-epoch) schedule (the 3x Align-DETR + TransNeXt-B run in the table below is not plotted).*
+
 | W&B | HF | # | Backbone | Framework | Sched | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/lg7oq3nt) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/scale_exploration/align_detr_transnext_b_cm_tx_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x.safetensors) | 1 | **TransNeXt-B** | **Align-DETR** | **3x** | **59.0** | — | — | 28.6 | 43.1 | **42.2** | **15.6** | **44.3** | **75.1** | **41.2** | 69.9 | 109.6 | 752 | [cfg](../configs/models/align_detr/align_detr_transnext_b_cm.py) |

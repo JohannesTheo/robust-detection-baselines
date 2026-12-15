@@ -4,6 +4,10 @@
 
 All 33 detection and instance segmentation frameworks trained with **ResNet-50 (SyncBN)** under aligned settings (**3x LSJ**) and evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`), sorted by MS-COCO bbox AP (AP<sup>b</sup>). Per-run training and evaluation logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Framework Exploration](../assets/figures/framework_exploration.png)
+
+*Models are sorted by MS-COCO AP<sup>b</sup>. Orange highlights the 10 best and blue the 10 worst models separately for each metric and dataset.*
+
 | W&B | HF | # | Framework | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/eo2as2fr) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/framework_exploration/ddq_detr_5s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors) | 1 | DDQ-DETR | **54.4** | — | — | **26.5** | **36.3** | **26.3** | 1.8 | **32.0** | **58.7** | **33.8** | 62.0 | 49.0 | 862 | [cfg](../configs/models/ddq/ddq_detr_5s_r50_sbn_cm.py) |

@@ -4,6 +4,12 @@
 
 All 28 scaling-ladder backbones trained with **Mask R-CNN** under aligned settings (**3x LSJ**, AdamW) and evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`), grouped by backbone family as in the paper Appendix. Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Backbone Scaling vs. Parameter Count](../assets/figures/mask_rcnn_scaled_params_main.png)
+
+![Backbone Scaling vs. Inference Latency](../assets/figures/mask_rcnn_scaled_latency_main.png)
+
+*Backbone scaling with Mask R-CNN vs. parameter count (top) and inference latency (bottom). MViT-v2-L and SMT-L use supervised IN21K initialization; ViTDet and ConvNeXt-v2 are pretrained with MAE and FCMAE on IN1K.*
+
 | W&B | HF | # | Backbone | Init | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/e9y753fu) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/scale_exploration/mask_rcnn_vitdet_l_sfp_fb_mae_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | ViTDet-L | MAE | **53.8** | **47.9** | **32.4** | **26.5** | **37.9** | 30.6 | 6.4 | **38.0** | 70.7 | 36.1 | 67.2 | 328.8 | 1695 | [cfg](../configs/models/mask_rcnn/mask_rcnn_vitdet_l_sfp.py) |

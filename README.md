@@ -9,6 +9,8 @@ Official codebase for the paper **"Robustness and Out-of-Distribution Generaliza
 
 [Overview](#overview) · [Model Zoo](#model-zoo) · [Installation](#installation) · [Datasets](#datasets) · [Usage](#usage) · [Features](#features) · [License & Attribution](#license--attribution) · [Citation](#citation)
 
+![COCO Annotation Comparison](assets/figures/coco_annotations.jpg)
+
 ---
 
 ## Overview
@@ -16,6 +18,8 @@ Official codebase for the paper **"Robustness and Out-of-Distribution Generaliza
 This repository provides improved and aligned baselines for object detection and instance segmentation. Each model is trained on MS-COCO and evaluated on MS-COCO val2017, SAMA-COCO, and COCO-ReM. In addition, each model is evaluated on 4 robustness and OOD benchmarks: NAO, COCO-O, COCO-C, and OCS-COCO (including Boundary-IoU and TIDE error breakdowns).
 
 The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluation, and integrates many external methods not included in MMDetection 3 or other popular libraries such as `timm`. For a complete feature list see [Features](#features).
+
+![Robustness and Out-of-Distribution Benchmarks](assets/figures/ood_datasets.jpg)
 
 > [!NOTE]
 > Every model in this repository has full evaluation metrics across **3 COCO `val2017` annotation sets** and **4 robustness & OOD datasets** (including Boundary-IoU and TIDE error breakdowns):
@@ -27,6 +31,8 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 ---
 
 ## Model Zoo
+
+[![Weights & Biases Benchmark Banner](assets/wandb_banner.png)](https://wandb.ai/theodoridis/robust-detection-baselines)
 
 - **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All training and evaluation runs (public logs, curves, and full metric breakdowns).
 - **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (275 models live across Backbones, Frameworks, Scale, Combinations, Ablations & Additional Exploratory Models).
@@ -148,6 +154,8 @@ print('Custom CUDA ops OK')
 
 ## Datasets
 
+![Benchmark Dataset Statistics](assets/figures/datasets_stats.png)
+
 - **MS-COCO 2017:** [cocodataset.org](https://cocodataset.org/#download)
 - **SAMA-COCO** *(optional)*: [sama.com/sama-coco-dataset](https://www.sama.com/sama-coco-dataset) — after downloading `sama-coco-val.zip` and `sama-coco-train.zip`, merge with `python tools/merge_sama_coco.py --dir /path/to/datasets/sama-coco`
 - **COCO-ReM** *(optional)*: [cocorem.xyz](https://cocorem.xyz)
@@ -215,6 +223,9 @@ torchrun --standalone --nnodes=1 --nproc-per-node=8 train.py \
 - **Browse registered models in Python:** `from robdet.hub import list_models, get_model_info` (see [`robdet/hub/manifest.json`](robdet/hub/manifest.json)).
 - **DiffusionDet multi-seed eval:** Pass `--fixed-val-seed 0` (and repeat for `1`, `2`) to average across 3 fixed proposal seeds.
 - **Skip the 5k train-split eval:** Append `--cfg-options val_cfg.train_val_dataloader=None test_cfg.train_val_dataloader=None`.
+
+> [!NOTE]
+> **Reproducing the evaluation bugs from the paper:** Standalone notebooks, cached predictions, and annotations for reproducing the ViTDet-H and SOLO v2 evaluation bugs discussed in the paper are provided in the companion [evaluation bugs repository](https://github.com/tmlrsubmission10704-authors/tmlr.submission.10704/tree/main/evaluation_bugs) *(uses Git LFS)*.
 
 ---
 

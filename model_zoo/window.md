@@ -4,6 +4,10 @@
 
 Effect of window size and receptive-field design across HorNet-T (`7×7` vs. Global Filter), MaxViT-T (`w7`/`w28`/`w32`), FocalNet-T (`SRF`/`LRF`), and Swin-v2-T (`w8`/`w16`) with Mask R-CNN (3x LSJ). Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Backbone Ablations — Window Size and Receptive Field](../assets/figures/backbone_ablations.png)
+
+*Second panel ("Effect of ↑ Window Size"): Swin-v2 (`w8`, `w16`), FocalNet (`srf`, `lrf`), MaxViT (`w7`, `w28`, `w32`), and HorNet (`7×7`, `gf`) from left to right per backbone. Highlighted markers indicate models used in the main study.*
+
 | W&B | HF | # | Backbone | Window / RF | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/hs6xdclf) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_hornet_t_gf_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | HorNet-T | Global Filter (GF) | **49.0** | **44.1** | **29.1** | 22.5 | 32.3 | 24.8 | 2.7 | 33.1 | 67.5 | 33.3 | 68.0 | 42.6 | 254 | [cfg](../configs/models/mask_rcnn/mask_rcnn_hornet_t_gf_fpn.py) |

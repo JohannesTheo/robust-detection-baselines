@@ -4,6 +4,10 @@
 
 All 44 backbones trained with **Mask R-CNN** under aligned settings (**3x LSJ**, AdamW) and evaluated under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`), sorted by MS-COCO bbox AP (AP<sup>b</sup>). Per-run training and evaluation logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Backbone Exploration](../assets/figures/backbone_exploration.png)
+
+*Models are sorted by MS-COCO AP<sup>b</sup>. Orange highlights the 10 best and blue the 10 worst models separately for each metric and dataset.*
+
 | W&B | HF | # | Backbone | Init | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/1o44rchh) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_transnext_t_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | TransNeXt-T | SL | **52.1** | **46.5** | **31.1** | 22.9 | 32.2 | **31.8** | **8.4** | **36.7** | 70.5 | **37.1** | 71.3 | 47.9 | 357 | [cfg](../configs/models/mask_rcnn/mask_rcnn_transnext_t_fpn.py) |

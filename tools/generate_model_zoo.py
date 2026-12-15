@@ -100,6 +100,11 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
         "cols": [("Model", "---"), ("Seed", ":---:")],
         "sort_by_ap": False,
         "intro": "Multi-seed runs (`0_0_0` through `4_4_4` for model, sampler, and dataloader seeds) measuring training variance across 5 Mask R-CNN backbones and 3 detection frameworks.",
+        "figure_md": (
+            "![Multi-Seed Variance (99% Confidence Intervals)](../assets/figures/noise_CI99.png)\n\n"
+            "![Mean-Centered Multi-Seed Variance (99% Confidence Intervals)](../assets/figures/noise_CI99_mean.png)\n\n"
+            "*99% Student's t confidence intervals across 5 random seeds: absolute performance (top) and mean-centered (bottom). Mask R-CNN with ResNet-50 is shown twice for comparison across both groups.*"
+        ),
         "footnote": "*Grouped by model across 5 independent random seeds (`0_0_0`–`4_4_4`), evaluated under `val.se_800` (0–100 scale).*",
     },
     {
@@ -110,6 +115,10 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
         "cols": [("Backbone", "---"), ("Norm", ":---:")],
         "sort_by_ap": False,
         "intro": "Comparison of Batch Normalization (`BN`), Frozen Batch Normalization (`FrozenBN`), and Synchronized Batch Normalization (`SyncBN`) across Mask R-CNN backbones (3x LSJ).",
+        "figure_md": (
+            "![Backbone Ablations — Effect of Batch Statistics](../assets/figures/backbone_ablations.png)\n\n"
+            "*Leftmost panel (\"Effect of Batch Statistics\"): Frozen vs. synchronized batch normalization (for ResNet-50, FrozenBatchNorm with frozen weights is prepended). Highlighted markers indicate models used in the main study.*"
+        ),
         "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale).*",
     },
     {
@@ -120,6 +129,10 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
         "cols": [("Backbone", "---"), ("Window / RF", "---")],
         "sort_by_ap": False,
         "intro": "Effect of window size and receptive-field design across HorNet-T (`7×7` vs. Global Filter), MaxViT-T (`w7`/`w28`/`w32`), FocalNet-T (`SRF`/`LRF`), and Swin-v2-T (`w8`/`w16`) with Mask R-CNN (3x LSJ).",
+        "figure_md": (
+            "![Backbone Ablations — Window Size and Receptive Field](../assets/figures/backbone_ablations.png)\n\n"
+            "*Second panel (\"Effect of ↑ Window Size\"): Swin-v2 (`w8`, `w16`), FocalNet (`srf`, `lrf`), MaxViT (`w7`, `w28`, `w32`), and HorNet (`7×7`, `gf`) from left to right per backbone. Highlighted markers indicate models used in the main study.*"
+        ),
         "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale). Params (M) and MACs (G) measured at 1024×1024 (896×896 for MaxViT-T).*",
     },
     {
@@ -140,6 +153,10 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
         "cols": [("Backbone", "---"), ("Neck", "---")],
         "sort_by_ap": False,
         "intro": "Feature pyramid comparisons (`SFP` vs. `FPN-4s`, plus `FP-FPN`, `FPN-lm`, `FPN`, `SFP` for Robust-ResNet) across plain-backbone and isotropic detectors (Mask R-CNN, 3x LSJ).",
+        "figure_md": (
+            "![Neck Ablations — SFP vs. FPN](../assets/figures/neck_ablations.png)\n\n"
+            "*SFP (left) vs. 4-stage FPN (right) across non-hierarchical backbones; highlighted markers indicate models used in the main study. Dashes indicate datasets without mask/boundary annotations. ViTDet and TrVDet results shown here are trained without LLRD.*"
+        ),
         "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale).*",
     },
     {
@@ -154,6 +171,10 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
                 "cols": [("Backbone", "---"), ("DropPath", ":---:"), ("LLRD", ":---:")],
                 "sort_by_ap": False,
                 "intro": "Stochastic depth (`DropPath`) sweep across the 6 Mask R-CNN backbones evaluated in the paper (`0.0`–`0.4`, plus `0.5` for TransNeXt-T), including each backbone's default configuration.",
+                "figure_md": (
+                    "![DropPath Rate Sweep](../assets/figures/drop_path.png)\n\n"
+                    "*DropPath rate sweep for models without a reference configuration (`0.1` selected as default on MS-COCO); TransNeXt-T (reference rate `0.4`) is shown as a control.*"
+                ),
             },
             {
                 "study": "llrd_ablation",
@@ -161,6 +182,7 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
                 "cols": [("Backbone", "---"), ("LLRD", ":---:"), ("DropPath", ":---:")],
                 "sort_by_ap": False,
                 "intro": "LLRD sweep (`0.6`, `0.7`, `0.8`, `0.9`, and `off`) across the 4 ViT backbones evaluated in the paper.",
+                "figure_md": "![Layer-wise Learning Rate Decay Sweep](../assets/figures/LLRD.png)",
             },
             {
                 "study": "llrd_control_pairs",
@@ -223,8 +245,10 @@ def _render_ablation_sections(
             "",
             sub["intro"],
             "",
-            render_study_table(ents, sub["study"], repo_id=repo_id, link_mode=link_mode),
         ])
+        if link_mode == "github" and sub.get("figure_md"):
+            lines.extend([sub["figure_md"], ""])
+        lines.append(render_study_table(ents, sub["study"], repo_id=repo_id, link_mode=link_mode))
     return len(seen_ids), lines
 
 
@@ -588,6 +612,7 @@ def _write_github_study_page(
     footnote: str,
     nav_links: str,
     out_path: Path,
+    figure_md: Optional[str] = None,
 ) -> int:
     """Generate a standalone GitHub ``model_zoo/<study>.md`` page from ``manifest.json``."""
     entries = _study_entries(manifest, study)
@@ -595,18 +620,23 @@ def _write_github_study_page(
         return 0
     repo_id = manifest.get("repo_id", "JohannesTheo/robust-detection-baselines")
     table = render_study_table(entries, study, repo_id=repo_id, link_mode="github")
-    content = "\n".join([
+    parts = [
         f"# {title} ({len(entries)} Models)",
         "",
         nav_links,
         "",
         intro,
         "",
+    ]
+    if figure_md:
+        parts.extend([figure_md, ""])
+    parts.extend([
         table,
         "",
         footnote,
         "",
     ])
+    content = "\n".join(parts)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(content, encoding="utf-8")
     return len(entries)
@@ -651,6 +681,11 @@ def update_github_model_zoo(manifest: Dict[str, Any], repo_root: Path = REPO_ROO
             "[← Back to README](../README.md#model-zoo) · "
             "[Backbones (44)](backbones.md) · [Frameworks (33)](frameworks.md) · [Combinations (26)](combinations.md)"
         ),
+        figure_md=(
+            "![Backbone Scaling vs. Parameter Count](../assets/figures/mask_rcnn_scaled_params_main.png)\n\n"
+            "![Backbone Scaling vs. Inference Latency](../assets/figures/mask_rcnn_scaled_latency_main.png)\n\n"
+            "*Backbone scaling with Mask R-CNN vs. parameter count (top) and inference latency (bottom). MViT-v2-L and SMT-L use supervised IN21K initialization; ViTDet and ConvNeXt-v2 are pretrained with MAE and FCMAE on IN1K.*"
+        ),
         out_path=repo_root / "model_zoo" / "scale.md",
     )
     if n_sc:
@@ -676,6 +711,10 @@ def update_github_model_zoo(manifest: Dict[str, Any], repo_root: Path = REPO_ROO
             "[← Back to README](../README.md#model-zoo) · "
             "[Backbones (44)](backbones.md) · [Frameworks (33)](frameworks.md) · [Scale (28)](scale.md)"
         ),
+        figure_md=(
+            "![Backbone × Framework Combinations](../assets/figures/scaled_frameworks_2.png)\n\n"
+            "*Compositional effect of the 5×5 backbone × framework combinations trained with a 1x (12-epoch) schedule (the 3x Align-DETR + TransNeXt-B run in the table below is not plotted).*"
+        ),
         out_path=repo_root / "model_zoo" / "combinations.md",
     )
     if n_cb:
@@ -696,18 +735,23 @@ def update_github_model_zoo(manifest: Dict[str, Any], repo_root: Path = REPO_ROO
             f"[Weights & Biases]({WANDB_PROJECT_URL}), and pretrained `.safetensors` checkpoints are hosted on "
             f"[Hugging Face](https://huggingface.co/{repo_id})."
         )
-        content = "\n".join([
+        parts = [
             f"# {ab['title']} ({count} Models)",
             "",
             nav_links,
             "",
             intro,
             "",
+        ]
+        if ab.get("figure_md"):
+            parts.extend([ab["figure_md"], ""])
+        parts.extend([
             *body,
             "",
             ab["footnote"],
             "",
         ])
+        content = "\n".join(parts)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(content, encoding="utf-8")
         print(f"  Generated model_zoo/{ab['file']} ({count} models)")

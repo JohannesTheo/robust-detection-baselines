@@ -4,6 +4,10 @@
 
 Feature pyramid comparisons (`SFP` vs. `FPN-4s`, plus `FP-FPN`, `FPN-lm`, `FPN`, `SFP` for Robust-ResNet) across plain-backbone and isotropic detectors (Mask R-CNN, 3x LSJ). Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Neck Ablations — SFP vs. FPN](../assets/figures/neck_ablations.png)
+
+*SFP (left) vs. 4-stage FPN (right) across non-hierarchical backbones; highlighted markers indicate models used in the main study. Dashes indicate datasets without mask/boundary annotations. ViTDet and TrVDet results shown here are trained without LLRD.*
+
 | W&B | HF | # | Backbone | Neck | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/p1ernaw4) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_trvdet_s_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | TrVDet-S (EVA-02) | SFP | 47.4 | 41.7 | 26.7 | 21.2 | 29.5 | 24.0 | 2.7 | 29.4 | 62.2 | 33.7 | 71.2 | 42.5 | 324 | [cfg](../configs/models/mask_rcnn/mask_rcnn_trvdet_s_sfp.py) |

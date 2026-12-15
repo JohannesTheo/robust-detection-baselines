@@ -4,6 +4,12 @@
 
 Multi-seed runs (`0_0_0` through `4_4_4` for model, sampler, and dataloader seeds) measuring training variance across 5 Mask R-CNN backbones and 3 detection frameworks. Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Multi-Seed Variance (99% Confidence Intervals)](../assets/figures/noise_CI99.png)
+
+![Mean-Centered Multi-Seed Variance (99% Confidence Intervals)](../assets/figures/noise_CI99_mean.png)
+
+*99% Student's t confidence intervals across 5 random seeds: absolute performance (top) and mean-centered (bottom). Mask R-CNN with ResNet-50 is shown twice for comparison across both groups.*
+
 | W&B | HF | # | Model | Seed | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/9p2lnnks) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | Mask R-CNN + BiFormer-S | 0_0_0 | 50.7 | 45.5 | 30.0 | 22.5 | 33.9 | **30.5** | **7.6** | **35.2** | 69.4 | 36.6 | 72.1 | 45.2 | 287 | [cfg](../configs/models/mask_rcnn/mask_rcnn_biformer_s_sbn_fpn.py) |

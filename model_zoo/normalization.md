@@ -4,6 +4,10 @@
 
 Comparison of Batch Normalization (`BN`), Frozen Batch Normalization (`FrozenBN`), and Synchronized Batch Normalization (`SyncBN`) across Mask R-CNN backbones (3x LSJ). Per-run logs are linked on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines), and pretrained `.safetensors` checkpoints are hosted on [Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines).
 
+![Backbone Ablations — Effect of Batch Statistics](../assets/figures/backbone_ablations.png)
+
+*Leftmost panel ("Effect of Batch Statistics"): Frozen vs. synchronized batch normalization (for ResNet-50, FrozenBatchNorm with frozen weights is prepended). Highlighted markers indicate models used in the main study.*
+
 | W&B | HF | # | Backbone | Norm | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/9p2lnnks) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/backbone_exploration/mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | BiFormer-S | SyncBN | **50.7** | 45.5 | 30.0 | 22.5 | 33.9 | 30.5 | 7.6 | **35.2** | 69.4 | **36.6** | 72.1 | 45.2 | 287 | [cfg](../configs/models/mask_rcnn/mask_rcnn_biformer_s_sbn_fpn.py) |

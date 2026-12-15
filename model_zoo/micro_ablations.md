@@ -8,6 +8,10 @@ Separate tables for the **DropPath** rate sweep, the **LLRD** sweep shown in the
 
 Stochastic depth (`DropPath`) sweep across the 6 Mask R-CNN backbones evaluated in the paper (`0.0`–`0.4`, plus `0.5` for TransNeXt-T), including each backbone's default configuration.
 
+![DropPath Rate Sweep](../assets/figures/drop_path.png)
+
+*DropPath rate sweep for models without a reference configuration (`0.1` selected as default on MS-COCO); TransNeXt-T (reference rate `0.4`) is shown as a control.*
+
 | W&B | HF | # | Backbone | DropPath | LLRD | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
 | [run](https://wandb.ai/theodoridis/robust-detection-baselines/runs/6p1f3e35) | [ckpt](https://huggingface.co/JohannesTheo/robust-detection-baselines/blob/main/checkpoints/micro_ablations/mask_rcnn_transnext_t_00_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors) | 1 | TransNeXt-T | 0 | off | 51.0 | 45.3 | 30.2 | 22.4 | 32.8 | 27.1 | 4.1 | 34.2 | 67.1 | 35.1 | 68.7 | 47.9 | 357 | [cfg](../configs/models/mask_rcnn/mask_rcnn_transnext_t_00_DP_fpn.py) |
@@ -45,6 +49,8 @@ Stochastic depth (`DropPath`) sweep across the 6 Mask R-CNN backbones evaluated 
 ## Layer-wise Learning Rate Decay (LLRD) Sweep (20 Models)
 
 LLRD sweep (`0.6`, `0.7`, `0.8`, `0.9`, and `off`) across the 4 ViT backbones evaluated in the paper.
+
+![Layer-wise Learning Rate Decay Sweep](../assets/figures/LLRD.png)
 
 | W&B | HF | # | Backbone | LLRD | DropPath | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Params<br>(M) | MACs<br>(G) | Config |
 |:---:|:---:|---:|---|:---:|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
