@@ -31,7 +31,9 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 
 ---
 
-## Model Zoo
+<a id="model-zoo"></a>
+
+## Model Zoo (275 models)
 
 [![Weights & Biases Benchmark Banner](assets/wandb_banner.png)](https://wandb.ai/theodoridis/robust-detection-baselines)
 
