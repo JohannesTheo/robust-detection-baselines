@@ -25,7 +25,7 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 ## Model Zoo
 
 - **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All 298 training and evaluation runs (public logs, curves, and full metric breakdowns).
-- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (118 models live across Backbones, Frameworks, Scale & Combinations; Ablations following).
+- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (258 models live across Backbones, Frameworks, Scale, Combinations & Ablations).
 
 ### Backbone Exploration (Mask R-CNN + Backbone)
 
@@ -60,7 +60,7 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 
 → [Complete Scale Exploration table (28 models)](model_zoo/scale.md)
 
-### Backbone × Framework Combinations (5×5 Grid, 1x & 3x)
+### Backbone × Framework Combinations (5×5 Grid, 1x) + Align-DETR TransNeXt-B (3x)
 
 | W&B | HF | Backbone | Framework | Sched | MS-COCO<br>AP<sup>b</sup> | MS-COCO<br>AP<sup>m</sup> | MS-COCO<br>AP<sup>o</sup> | NAO<br>AP<sup>b</sup> | NAO<br>w/o | COCO-O<br>AP<sup>b</sup> | COCO-O<br>ER | COCO-C<br>mPC | COCO-C<br>rPC | OCS-obj<br>mPC | OCS-obj<br>rPC | Config |
 |:---:|:---:|---|---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
@@ -73,13 +73,13 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 
 ### Ablations & Additional Studies
 
-- **Hyperparameter & Baseline Search** *(coming soon)* — ResNet-50 recipe ablations (schedules, augmentations, normalization, initializations)
-- **Multi-Seed Variance (Noise Exploration)** *(coming soon)* — 5-seed runs across selected backbones and frameworks
-- **Normalization (BN / FrozenBN / SyncBN)** *(coming soon)* — batch normalization ablations across backbones
-- **Window Size & Receptive Field** *(coming soon)* — Swin-v2, FocalNet, HorNet, and MaxViT receptive-field ablations
-- **Query & Feature-Scale Ablations** *(coming soon)* — 5-scale / 900-query comparisons for query-based detectors
-- **Neck & Feature-Pyramid Ablations** *(coming soon)* — SFP vs. FPN comparisons for plain ViT, Vim, and Robust-ResNet backbones
-- **Training Micro-Ablations (LLRD & DropPath)** *(coming soon)* — layer-wise learning rate decay and stochastic depth sweeps
+- **[Hyperparameter & Baseline Search (38 models)](model_zoo/hyperparams.md)** — ResNet-50 recipe ablations (schedules, augmentations, normalization, initializations)
+- **[Multi-Seed Variance / Noise Exploration (35 models)](model_zoo/noise.md)** — 5-seed runs across 5 Mask R-CNN backbones and 3 detection frameworks
+- **[Normalization (BN / FrozenBN / SyncBN) (9 models)](model_zoo/normalization.md)** — batch normalization ablations across backbones
+- **[Window Size & Receptive Field (9 models)](model_zoo/window.md)** — HorNet, MaxViT, FocalNet, and Swin-v2 receptive-field ablations
+- **[Query & Feature-Scale Ablations (15 models)](model_zoo/query.md)** — default vs. 5-scale / 900-query comparisons for query-based detectors
+- **[Neck & Feature-Pyramid Ablations (17 models)](model_zoo/neck.md)** — SFP vs. FPN comparisons for plain ViT, Vim, and Robust-ResNet backbones
+- **[Training Micro-Ablations: DropPath & LLRD (56 models)](model_zoo/micro_ablations.md)** — separate tables for DropPath sweeps, LLRD sweeps, and LLRD on/off control pairs
 
 *All scores follow the main paper tables under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space).*
 
