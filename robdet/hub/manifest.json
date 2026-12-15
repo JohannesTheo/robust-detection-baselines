@@ -34936,6 +34936,2421 @@
       "sha256": "91e8dbd392357844501dabc9915610cbca3f01005e4764592892958c3990c029",
       "size_bytes": 192410128,
       "num_tensors": 228
+    },
+    "deta_4s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x": {
+      "filename": "checkpoints/framework_exploration/deta_4s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x.safetensors",
+      "config": {
+        "model": "deta/deta_4s_r50_sbn_cm.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj_p512.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "deta_4s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x",
+        "experiment": "framework_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 1
+        },
+        "display_names": {
+          "additional_models": "DETA (4-scale) + ResNet-50"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/yiupko2u",
+        "framework": "deta_4s",
+        "backbone": "r50_sbn",
+        "neck": "cm",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "DETA (4-scale) + ResNet-50",
+            "4s variant (vs. 5ds default)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 47.5849,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 285.9201,
+            "activations_m": 775.9706,
+            "val_ms": 72.0,
+            "train_ms": 253.78,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 279.6405,
+            "activations_m": 759.605,
+            "val_ms": 70.91,
+            "train_ms": 251.59,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 52.5915,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "sama_coco": {
+          "bbox_ap": 51.8245,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "coco_rem": {
+          "bbox_ap": 52.7937,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "nao": {
+          "bbox_ap": 25.218,
+          "wo_bbox_ap": 34.628
+        },
+        "coco_o": {
+          "avg_bbox_ap": 24.8115,
+          "er": 1.1453,
+          "weather": 39.5048,
+          "painting": 32.9997,
+          "handmake": 26.2134,
+          "cartoon": 20.0223,
+          "tattoo": 17.2584,
+          "sketch": 12.8702
+        },
+        "coco_c": {
+          "bbox_mpc": 30.6021,
+          "bbox_rpc": 58.1883,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": 20.3375,
+          "full_rpc": 38.6707,
+          "obj_mpc": 32.5456,
+          "obj_rpc": 61.8839,
+          "bg_mpc": 46.5111,
+          "bg_rpc": 88.4385
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "1870ddc406ad8009eacc0552b890258a8deb680d6836506495ee87e6321c9679",
+      "size_bytes": 194925720,
+      "num_tensors": 687
+    },
+    "mask_rcnn_transnext_t_srx2_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/backbone_exploration/mask_rcnn_transnext_t_srx2_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_transnext_t_srx2_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.transnext_t.tx_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_transnext_t_srx2_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "backbone_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 2
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + TransNeXt-T (srx2)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/l0i4tmh2",
+        "framework": "mask_rcnn",
+        "backbone": "transnext_t_srx2",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + TransNeXt-T (srx2)",
+            "2\u00d7 spatial reduction"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 47.8637,
+        "backbone_params_m": 27.682,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 306.3191,
+            "activations_m": 1623.916,
+            "val_ms": 106.57,
+            "train_ms": 576.27,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 300.7328,
+            "activations_m": 1786.6462,
+            "val_ms": 108.78,
+            "train_ms": 566.19,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 51.6248,
+          "segm_ap": 46.1582,
+          "boundary_ap": 30.9044
+        },
+        "sama_coco": {
+          "bbox_ap": 50.66,
+          "segm_ap": 45.7252,
+          "boundary_ap": 34.0305
+        },
+        "coco_rem": {
+          "bbox_ap": 52.0404,
+          "segm_ap": 50.4098,
+          "boundary_ap": 38.1932
+        },
+        "nao": {
+          "bbox_ap": 22.5074,
+          "wo_bbox_ap": 31.7779
+        },
+        "coco_o": {
+          "avg_bbox_ap": 30.6889,
+          "er": 7.4578,
+          "weather": 45.1061,
+          "painting": 43.575,
+          "handmake": 29.8779,
+          "cartoon": 29.925,
+          "tattoo": 14.2824,
+          "sketch": 21.367
+        },
+        "coco_c": {
+          "bbox_mpc": 35.8673,
+          "bbox_rpc": 69.477,
+          "segm_mpc": 31.4733,
+          "segm_rpc": 68.1856,
+          "boundary_mpc": 18.2737,
+          "boundary_rpc": 59.1299
+        },
+        "ocs_coco": {
+          "full_mpc": 28.0279,
+          "full_rpc": 54.2917,
+          "obj_mpc": 36.4868,
+          "obj_rpc": 70.677,
+          "bg_mpc": 48.0152,
+          "bg_rpc": 93.008
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "aa24f6b0eada011ea4bb4a746ce2f892476b053b80e545d21072bc006c7afef2",
+      "size_bytes": 191527128,
+      "num_tensors": 657
+    },
+    "mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_hflip_swin_mm_3x_amp": {
+      "filename": "checkpoints/scale_exploration/mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_hflip_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_transnext_b_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_hflip.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.transnext_b.tx_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_hflip_swin_mm_3x_amp",
+        "experiment": "scale_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 3
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + TransNeXt-B"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/h0q6jtg6",
+        "framework": "mask_rcnn",
+        "backbone": "transnext_b",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + TransNeXt-B",
+            "HFlip (vs. LSJ)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 109.2264,
+        "backbone_params_m": 88.9525,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 728.2767,
+            "activations_m": 6727.3721,
+            "val_ms": 476.53,
+            "train_ms": 2491.78,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          },
+          "1280x800": {
+            "macs_g": 708.6873,
+            "activations_m": 6484.3152,
+            "val_ms": 412.36,
+            "train_ms": 2333.02,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 51.3378,
+          "segm_ap": 45.6307,
+          "boundary_ap": 31.109
+        },
+        "sama_coco": {
+          "bbox_ap": 50.6673,
+          "segm_ap": 45.099,
+          "boundary_ap": 33.6518
+        },
+        "coco_rem": {
+          "bbox_ap": 51.874,
+          "segm_ap": 49.815,
+          "boundary_ap": 37.9945
+        },
+        "nao": {
+          "bbox_ap": 23.1722,
+          "wo_bbox_ap": 33.4363
+        },
+        "coco_o": {
+          "avg_bbox_ap": 29.8899,
+          "er": 6.7879,
+          "weather": 41.8107,
+          "painting": 41.2686,
+          "handmake": 29.3497,
+          "cartoon": 27.3536,
+          "tattoo": 19.8924,
+          "sketch": 19.6645
+        },
+        "coco_c": {
+          "bbox_mpc": 34.1319,
+          "bbox_rpc": 66.4848,
+          "segm_mpc": 29.8,
+          "segm_rpc": 65.3068,
+          "boundary_mpc": 17.9624,
+          "boundary_rpc": 57.7401
+        },
+        "ocs_coco": {
+          "full_mpc": 23.6023,
+          "full_rpc": 45.9744,
+          "obj_mpc": 33.17,
+          "obj_rpc": 64.6112,
+          "bg_mpc": 46.9245,
+          "bg_rpc": 91.4033
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "afed10382ade935f7e1753c61c9b30ae60956cb55aafcb2ffc91ce73e374f5da",
+      "size_bytes": 437027200,
+      "num_tensors": 1123
+    },
+    "cascade_mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/framework_exploration/cascade_mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "cascade_mask_rcnn_v2/cascade_mask_rcnn_v2_ln_r50_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "cascade_mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "framework_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 4
+        },
+        "display_names": {
+          "additional_models": "Cascade Mask R-CNN v2 (LN) + ResNet-50"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/lx7rvzin",
+        "framework": "cascade_mask_rcnn_v2_ln",
+        "backbone": "r50_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Cascade Mask R-CNN v2 (LN) + ResNet-50",
+            "LayerNorm head (vs. SyncBN)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": null,
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 48.1706,
+          "segm_ap": 42.1373,
+          "boundary_ap": 27.4578
+        },
+        "sama_coco": {
+          "bbox_ap": 47.7463,
+          "segm_ap": 41.9899,
+          "boundary_ap": 30.3834
+        },
+        "coco_rem": {
+          "bbox_ap": 48.5622,
+          "segm_ap": 45.7555,
+          "boundary_ap": 33.9429
+        },
+        "nao": {
+          "bbox_ap": 24.8022,
+          "wo_bbox_ap": 32.2482
+        },
+        "coco_o": {
+          "avg_bbox_ap": 21.1468,
+          "er": -0.5299,
+          "weather": 34.4641,
+          "painting": 29.1093,
+          "handmake": 20.577,
+          "cartoon": 16.6435,
+          "tattoo": 13.6183,
+          "sketch": 12.4689
+        },
+        "coco_c": {
+          "bbox_mpc": 25.6879,
+          "bbox_rpc": 53.3269,
+          "segm_mpc": 22.0498,
+          "segm_rpc": 52.3285,
+          "boundary_mpc": 12.5181,
+          "boundary_rpc": 45.5903
+        },
+        "ocs_coco": {
+          "full_mpc": 17.8525,
+          "full_rpc": 37.0611,
+          "obj_mpc": 28.1202,
+          "obj_rpc": 58.3763,
+          "bg_mpc": 41.9593,
+          "bg_rpc": 87.1057
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "70f1e03246cd74847e674eef4384d502436bbbdcd0d804a02d2a7194f43b1a3e",
+      "size_bytes": 327683352,
+      "num_tensors": 452
+    },
+    "mask_rcnn_vildet_s_sfp_nx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/backbone_exploration/mask_rcnn_vildet_s_sfp_nx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_vildet_s_sfp.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.vil2_s.nx_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_vildet_s_sfp_nx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "backbone_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 5
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ViLDet-S (xLSTM)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/769m3i4a",
+        "framework": "mask_rcnn",
+        "backbone": "vildet_s",
+        "neck": "sfp",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ViLDet-S (xLSTM)",
+            "LSJ without p1024 (no COCO-C)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.9692,
+        "backbone_params_m": 24.125,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 511.0975,
+            "activations_m": 1370.7928,
+            "val_ms": 138.45,
+            "train_ms": 621.07,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 494.3909,
+            "activations_m": 1319.017,
+            "val_ms": 137.84,
+            "train_ms": 608.18,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 46.0898,
+          "segm_ap": 41.5903,
+          "boundary_ap": 26.4615
+        },
+        "sama_coco": {
+          "bbox_ap": 44.964,
+          "segm_ap": 40.9491,
+          "boundary_ap": 28.9168
+        },
+        "coco_rem": {
+          "bbox_ap": 45.9934,
+          "segm_ap": 44.699,
+          "boundary_ap": 32.4648
+        },
+        "nao": {
+          "bbox_ap": 21.786,
+          "wo_bbox_ap": 29.6693
+        },
+        "coco_o": {
+          "avg_bbox_ap": 23.9829,
+          "er": 3.2425,
+          "weather": 39.9691,
+          "painting": 35.9303,
+          "handmake": 23.016,
+          "cartoon": 20.2825,
+          "tattoo": 10.4563,
+          "sketch": 14.2434
+        },
+        "coco_c": {
+          "bbox_mpc": null,
+          "bbox_rpc": null,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": 24.7184,
+          "full_rpc": 53.6311,
+          "obj_mpc": 32.645,
+          "obj_rpc": 70.8291,
+          "bg_mpc": 42.5457,
+          "bg_rpc": 92.3106
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "48bca83b17af7f593341eb35c93be7e47d2c2bcffbb9b3ce6a2f2e73471fc1cc",
+      "size_bytes": 179954168,
+      "num_tensors": 573
+    },
+    "mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x": {
+      "filename": "checkpoints/framework_exploration/mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors",
+      "config": {
+        "model": "mask_rcnn_v2/mask_rcnn_v2_ln_r50_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+        "experiment": "framework_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 6
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN v2 (LN) + ResNet-50"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/md91x6a0",
+        "framework": "mask_rcnn_v2_ln",
+        "backbone": "r50_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN v2 (LN) + ResNet-50",
+            "LayerNorm head (vs. SyncBN)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": null,
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 44.956,
+          "segm_ap": 40.2682,
+          "boundary_ap": 25.5631
+        },
+        "sama_coco": {
+          "bbox_ap": 44.2772,
+          "segm_ap": 39.8887,
+          "boundary_ap": 27.9755
+        },
+        "coco_rem": {
+          "bbox_ap": 44.8172,
+          "segm_ap": 43.4148,
+          "boundary_ap": 31.4087
+        },
+        "nao": {
+          "bbox_ap": 23.1317,
+          "wo_bbox_ap": 30.163
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.1549,
+          "er": -1.0753,
+          "weather": 31.3298,
+          "painting": 25.8011,
+          "handmake": 18.8224,
+          "cartoon": 15.1977,
+          "tattoo": 12.7913,
+          "sketch": 10.9871
+        },
+        "coco_c": {
+          "bbox_mpc": 23.7523,
+          "bbox_rpc": 52.8346,
+          "segm_mpc": 20.8542,
+          "segm_rpc": 51.7881,
+          "boundary_mpc": 11.4528,
+          "boundary_rpc": 44.8019
+        },
+        "ocs_coco": {
+          "full_mpc": 16.4616,
+          "full_rpc": 36.6171,
+          "obj_mpc": 25.5911,
+          "obj_rpc": 56.9247,
+          "bg_mpc": 38.7362,
+          "bg_rpc": 86.1647
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "4102a177b7b45f2b3e9f8c88edcade3a972c79330e15431b39b42e7f75415859",
+      "size_bytes": 185460280,
+      "num_tensors": 384
+    },
+    "mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1": {
+      "filename": "checkpoints/backbone_exploration/mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_vim_s_sfp.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.vim_s.vl_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1",
+        "experiment": "backbone_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 7
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + Vim-S (vl_in1k, _1)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/nsfxmki0",
+        "framework": "mask_rcnn",
+        "backbone": "vim_s",
+        "neck": "sfp",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + Vim-S (vl_in1k, _1)",
+            "Non-FT Vim-S weights"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 47.7522,
+        "backbone_params_m": 26.908,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 287.7066,
+            "activations_m": 470.9779,
+            "val_ms": 46.64,
+            "train_ms": 213.97,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          },
+          "1280x800": {
+            "macs_g": 282.5471,
+            "activations_m": 461.6738,
+            "val_ms": 54.29,
+            "train_ms": 227.03,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 44.5248,
+          "segm_ap": 39.8317,
+          "boundary_ap": 24.9974
+        },
+        "sama_coco": {
+          "bbox_ap": 43.5415,
+          "segm_ap": 39.2485,
+          "boundary_ap": 27.4501
+        },
+        "coco_rem": {
+          "bbox_ap": 44.3087,
+          "segm_ap": 42.5464,
+          "boundary_ap": 30.4602
+        },
+        "nao": {
+          "bbox_ap": 20.9113,
+          "wo_bbox_ap": 28.8923
+        },
+        "coco_o": {
+          "avg_bbox_ap": 21.7623,
+          "er": 1.7262,
+          "weather": 36.0912,
+          "painting": 33.8055,
+          "handmake": 21.3949,
+          "cartoon": 20.3142,
+          "tattoo": 7.6293,
+          "sketch": 11.3388
+        },
+        "coco_c": {
+          "bbox_mpc": 29.3989,
+          "bbox_rpc": 66.0281,
+          "segm_mpc": 25.8497,
+          "segm_rpc": 64.8972,
+          "boundary_mpc": 13.9956,
+          "boundary_rpc": 55.9882
+        },
+        "ocs_coco": {
+          "full_mpc": 25.7216,
+          "full_rpc": 57.769,
+          "obj_mpc": 32.8061,
+          "obj_rpc": 73.6805,
+          "bg_mpc": 40.9748,
+          "bg_rpc": 92.0268
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true,
+        "allow_tf32": false
+      },
+      "sha256": "d8b5d87b6c8dd629444624971523ff2da882487b7903ca68a4b3d7f2cd1eaa59",
+      "size_bytes": 203647192,
+      "num_tensors": 480
+    },
+    "mask_rcnn_r50lnaa_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50lnaa_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50lnaa_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50lnaa_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 8
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (LN after act)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/n7t72a44",
+        "framework": "mask_rcnn",
+        "backbone": "r50lnaa_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (LN after act)",
+            "Diagnostic norm test (no COCO-C)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.404,
+        "backbone_params_m": 23.5157,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.5626,
+            "activations_m": 349.3431,
+            "val_ms": 26.32,
+            "train_ms": 91.84,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.9449,
+            "activations_m": 342.3033,
+            "val_ms": 26.38,
+            "train_ms": 91.93,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 44.0343,
+          "segm_ap": 40.3327,
+          "boundary_ap": 25.7346
+        },
+        "sama_coco": {
+          "bbox_ap": 43.144,
+          "segm_ap": 39.8779,
+          "boundary_ap": 28.2052
+        },
+        "coco_rem": {
+          "bbox_ap": 43.6962,
+          "segm_ap": 43.5835,
+          "boundary_ap": 31.5549
+        },
+        "nao": {
+          "bbox_ap": 21.4024,
+          "wo_bbox_ap": 29.0337
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.6725,
+          "er": -0.143,
+          "weather": 31.8741,
+          "painting": 25.8932,
+          "handmake": 19.5252,
+          "cartoon": 15.9207,
+          "tattoo": 12.5024,
+          "sketch": 12.3193
+        },
+        "coco_c": {
+          "bbox_mpc": null,
+          "bbox_rpc": null,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": 16.009,
+          "full_rpc": 36.3557,
+          "obj_mpc": 25.4598,
+          "obj_rpc": 57.818,
+          "bg_mpc": 38.0025,
+          "bg_rpc": 86.302
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "f81fec907e2dc6dbcf10ac9c5b5dbe7a99d2da941b4492fb74b86629e9d115ef",
+      "size_bytes": 177869968,
+      "num_tensors": 368
+    },
+    "mask_rcnn_r50f_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50f_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50f_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50f_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 9
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (unfrozen)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/gjf9q5pq",
+        "framework": "mask_rcnn",
+        "backbone": "r50f_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (unfrozen)",
+            "frozen_stages=-1"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.3963,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.4053,
+            "activations_m": 349.3431,
+            "val_ms": 21.49,
+            "train_ms": 76.68,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.7913,
+            "activations_m": 342.3033,
+            "val_ms": 21.3,
+            "train_ms": 75.61,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 43.97,
+          "segm_ap": 40.3838,
+          "boundary_ap": 25.8782
+        },
+        "sama_coco": {
+          "bbox_ap": 43.2287,
+          "segm_ap": 39.9214,
+          "boundary_ap": 28.2457
+        },
+        "coco_rem": {
+          "bbox_ap": 43.7778,
+          "segm_ap": 43.6394,
+          "boundary_ap": 31.6383
+        },
+        "nao": {
+          "bbox_ap": 22.2107,
+          "wo_bbox_ap": 29.5283
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.2719,
+          "er": -0.5146,
+          "weather": 31.4109,
+          "painting": 25.6374,
+          "handmake": 19.4982,
+          "cartoon": 15.6787,
+          "tattoo": 11.9619,
+          "sketch": 11.4445
+        },
+        "coco_c": {
+          "bbox_mpc": 23.523,
+          "bbox_rpc": 53.4979,
+          "segm_mpc": 21.1808,
+          "segm_rpc": 52.4488,
+          "boundary_mpc": 11.6914,
+          "boundary_rpc": 45.1787
+        },
+        "ocs_coco": {
+          "full_mpc": 15.9516,
+          "full_rpc": 36.2785,
+          "obj_mpc": 25.4455,
+          "obj_rpc": 57.8701,
+          "bg_mpc": 37.8166,
+          "bg_rpc": 86.0055
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "5f171fe511eae19111b868a973b8328efe9489c9492b115509aaca8df73567e5",
+      "size_bytes": 177838504,
+      "num_tensors": 360
+    },
+    "mask_rcnn_r50lnba_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50lnba_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50lnba_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50lnba_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 10
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (LN before act)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/3cu9hrof",
+        "framework": "mask_rcnn",
+        "backbone": "r50lnba_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (LN before act)",
+            "Diagnostic norm test (no COCO-C)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.404,
+        "backbone_params_m": 23.5157,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.5626,
+            "activations_m": 349.3431,
+            "val_ms": 25.65,
+            "train_ms": 92.62,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.9449,
+            "activations_m": 342.3033,
+            "val_ms": 25.48,
+            "train_ms": 91.11,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 43.7794,
+          "segm_ap": 40.0551,
+          "boundary_ap": 25.4721
+        },
+        "sama_coco": {
+          "bbox_ap": 42.916,
+          "segm_ap": 39.5195,
+          "boundary_ap": 27.8928
+        },
+        "coco_rem": {
+          "bbox_ap": 43.3897,
+          "segm_ap": 43.2693,
+          "boundary_ap": 31.281
+        },
+        "nao": {
+          "bbox_ap": 22.6084,
+          "wo_bbox_ap": 29.4136
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.558,
+          "er": -0.1427,
+          "weather": 32.312,
+          "painting": 26.6753,
+          "handmake": 18.9913,
+          "cartoon": 15.7606,
+          "tattoo": 11.8775,
+          "sketch": 11.7314
+        },
+        "coco_c": {
+          "bbox_mpc": null,
+          "bbox_rpc": null,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": 16.0901,
+          "full_rpc": 36.7528,
+          "obj_mpc": 25.4407,
+          "obj_rpc": 58.1112,
+          "bg_mpc": 37.8775,
+          "bg_rpc": 86.5192
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "e74d4088c9ebb6b1fc4b5a642939970967297b3a2ae6ab03bbb00c27834cf893",
+      "size_bytes": 177869976,
+      "num_tensors": 368
+    },
+    "mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/backbone_exploration/mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_vim_s_sfp.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.vim_s.vl_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "backbone_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 11
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + Vim-S (vl_in1k)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/wuns17uy",
+        "framework": "mask_rcnn",
+        "backbone": "vim_s",
+        "neck": "sfp",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + Vim-S (vl_in1k)",
+            "Non-FT Vim-S weights"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 47.7522,
+        "backbone_params_m": 26.908,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 287.7066,
+            "activations_m": 470.9779,
+            "val_ms": 46.64,
+            "train_ms": 213.97,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          },
+          "1280x800": {
+            "macs_g": 282.5471,
+            "activations_m": 461.6738,
+            "val_ms": 54.29,
+            "train_ms": 227.03,
+            "benchmark_gpu": "NVIDIA A100-SXM4-80GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 43.6773,
+          "segm_ap": 39.2036,
+          "boundary_ap": 24.4944
+        },
+        "sama_coco": {
+          "bbox_ap": 42.4199,
+          "segm_ap": 38.3316,
+          "boundary_ap": 26.2791
+        },
+        "coco_rem": {
+          "bbox_ap": 43.4758,
+          "segm_ap": 41.7837,
+          "boundary_ap": 29.7459
+        },
+        "nao": {
+          "bbox_ap": 20.5921,
+          "wo_bbox_ap": 28.14
+        },
+        "coco_o": {
+          "avg_bbox_ap": 22.3884,
+          "er": 2.7336,
+          "weather": 38.9398,
+          "painting": 34.8808,
+          "handmake": 21.1406,
+          "cartoon": 19.3793,
+          "tattoo": 9.012,
+          "sketch": 10.978
+        },
+        "coco_c": {
+          "bbox_mpc": 28.3752,
+          "bbox_rpc": 64.9655,
+          "segm_mpc": 25.0707,
+          "segm_rpc": 63.95,
+          "boundary_mpc": 13.5302,
+          "boundary_rpc": 55.238
+        },
+        "ocs_coco": {
+          "full_mpc": 25.0123,
+          "full_rpc": 57.2661,
+          "obj_mpc": 31.8137,
+          "obj_rpc": 72.8381,
+          "bg_mpc": 40.1859,
+          "bg_rpc": 92.0064
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "4c25c9560b41bdef18c66fa4890e6c207b840b0745f42c1c5a649ae646f578d3",
+      "size_bytes": 217286360,
+      "num_tensors": 479
+    },
+    "mask_rcnn_r50w_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50w_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50w_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50w_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 12
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (no BN WD)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/1negfz6l",
+        "framework": "mask_rcnn",
+        "backbone": "r50f_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (no BN WD)",
+            "bn decay_mult=0"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.3963,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.4053,
+            "activations_m": 349.3431,
+            "val_ms": 21.49,
+            "train_ms": 76.68,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.7913,
+            "activations_m": 342.3033,
+            "val_ms": 21.3,
+            "train_ms": 75.61,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 43.6148,
+          "segm_ap": 39.9646,
+          "boundary_ap": 25.557
+        },
+        "sama_coco": {
+          "bbox_ap": 42.7184,
+          "segm_ap": 39.4321,
+          "boundary_ap": 27.85
+        },
+        "coco_rem": {
+          "bbox_ap": 43.4058,
+          "segm_ap": 43.1105,
+          "boundary_ap": 31.3222
+        },
+        "nao": {
+          "bbox_ap": 22.1184,
+          "wo_bbox_ap": 29.3301
+        },
+        "coco_o": {
+          "avg_bbox_ap": 18.6097,
+          "er": -1.017,
+          "weather": 31.0591,
+          "painting": 25.4529,
+          "handmake": 19.1695,
+          "cartoon": 14.4741,
+          "tattoo": 11.0009,
+          "sketch": 10.5015
+        },
+        "coco_c": {
+          "bbox_mpc": 23.2848,
+          "bbox_rpc": 53.3873,
+          "segm_mpc": 20.9489,
+          "segm_rpc": 52.4185,
+          "boundary_mpc": 11.5331,
+          "boundary_rpc": 45.1271
+        },
+        "ocs_coco": {
+          "full_mpc": 15.7926,
+          "full_rpc": 36.2093,
+          "obj_mpc": 24.975,
+          "obj_rpc": 57.2626,
+          "bg_mpc": 37.6761,
+          "bg_rpc": 86.3837
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "ff309a8242b4ff0c82778a073a5a4bc3aeefa73aed663e4c399b0be5c5813ee5",
+      "size_bytes": 177838504,
+      "num_tensors": 360
+    },
+    "mask_rcnn_r50na_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50na_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50na_sbn_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": true,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50na_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 13
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (before act)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/g0c8m9up",
+        "framework": "mask_rcnn",
+        "backbone": "r50na_sbn",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (before act)",
+            "Diagnostic test (no COCO-C)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 44.3963,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.4053,
+            "activations_m": 349.3431,
+            "val_ms": 21.67,
+            "train_ms": 86.09,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.7913,
+            "activations_m": 342.3033,
+            "val_ms": 21.66,
+            "train_ms": 85.86,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 43.3716,
+          "segm_ap": 39.837,
+          "boundary_ap": 25.3204
+        },
+        "sama_coco": {
+          "bbox_ap": 42.4931,
+          "segm_ap": 39.2914,
+          "boundary_ap": 27.623
+        },
+        "coco_rem": {
+          "bbox_ap": 43.1502,
+          "segm_ap": 43.1696,
+          "boundary_ap": 31.1452
+        },
+        "nao": {
+          "bbox_ap": 21.6732,
+          "wo_bbox_ap": 28.8031
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.3641,
+          "er": -0.1531,
+          "weather": 32.4987,
+          "painting": 26.28,
+          "handmake": 19.4049,
+          "cartoon": 15.5734,
+          "tattoo": 11.3853,
+          "sketch": 11.0423
+        },
+        "coco_c": {
+          "bbox_mpc": null,
+          "bbox_rpc": null,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": 15.5612,
+          "full_rpc": 35.8787,
+          "obj_mpc": 24.76,
+          "obj_rpc": 57.088,
+          "bg_mpc": 36.9756,
+          "bg_rpc": 85.2531
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "4ac8c5ef202da602f12adc596d750dad67f937713a45e49da5e90f9f2bb7d43a",
+      "size_bytes": 177838480,
+      "num_tensors": 360
+    },
+    "sparse_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x": {
+      "filename": "checkpoints/framework_exploration/sparse_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors",
+      "config": {
+        "model": "sparse_rcnn/sparse_rcnn_r50_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "sparse_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+        "experiment": "framework_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 14
+        },
+        "display_names": {
+          "additional_models": "Sparse R-CNN (100p, BN) + ResNet-50"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/m3y4elda",
+        "framework": "sparse_rcnn",
+        "backbone": "r50",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Sparse R-CNN (100p, BN) + ResNet-50",
+            "100p non-SBN (no COCO-C/OCS)"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 106.2909,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 154.2545,
+            "activations_m": 309.3417,
+            "val_ms": 28.77,
+            "train_ms": 108.01,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 150.8493,
+            "activations_m": 302.8536,
+            "val_ms": 28.72,
+            "train_ms": 106.75,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 41.383,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "sama_coco": {
+          "bbox_ap": 40.0159,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "coco_rem": {
+          "bbox_ap": 41.1909,
+          "segm_ap": null,
+          "boundary_ap": null
+        },
+        "nao": {
+          "bbox_ap": 21.6163,
+          "wo_bbox_ap": 26.8504
+        },
+        "coco_o": {
+          "avg_bbox_ap": 19.6271,
+          "er": 1.0047,
+          "weather": 32.1416,
+          "painting": 28.0592,
+          "handmake": 19.1947,
+          "cartoon": 15.3176,
+          "tattoo": 12.2808,
+          "sketch": 10.7687
+        },
+        "coco_c": {
+          "bbox_mpc": null,
+          "bbox_rpc": null,
+          "segm_mpc": null,
+          "segm_rpc": null,
+          "boundary_mpc": null,
+          "boundary_rpc": null
+        },
+        "ocs_coco": {
+          "full_mpc": null,
+          "full_rpc": null,
+          "obj_mpc": null,
+          "obj_rpc": null,
+          "bg_mpc": null,
+          "bg_rpc": null
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "80f2a64818f135d8eb4cee3cff411daa48c61dd3ba23e738520db6442c8f50a0",
+      "size_bytes": 425441984,
+      "num_tensors": 576
+    },
+    "solo_v2_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x": {
+      "filename": "checkpoints/framework_exploration/solo_v2_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x.safetensors",
+      "config": {
+        "model": "solo_v2/solo_v2_r50_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv2_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "solo_v2_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+        "experiment": "framework_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 15
+        },
+        "display_names": {
+          "additional_models": "SOLO v2 (BN) + ResNet-50"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/1ipyzs52",
+        "framework": "solo_v2",
+        "backbone": "r50",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "SOLO v2 (BN) + ResNet-50",
+            "Non-SBN variant"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 46.5929,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 248.9063,
+            "activations_m": 326.6217,
+            "val_ms": 22.31,
+            "train_ms": 73.4,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 244.7146,
+            "activations_m": 319.3687,
+            "val_ms": 22.31,
+            "train_ms": 75.75,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Academic 2-Clause BSD (Non-Commercial)",
+        "code_license": "Academic 2-Clause BSD (Non-Commercial)",
+        "pretrained_weights_license": "BSD-3-Clause (TorchVision)",
+        "commercial_use_restricted": true,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 39.7518,
+          "segm_ap": 38.2762,
+          "boundary_ap": 24.2531
+        },
+        "sama_coco": {
+          "bbox_ap": 39.5805,
+          "segm_ap": 38.3634,
+          "boundary_ap": 28.1829
+        },
+        "coco_rem": {
+          "bbox_ap": 41.6405,
+          "segm_ap": 40.2338,
+          "boundary_ap": 29.4838
+        },
+        "nao": {
+          "bbox_ap": 18.4473,
+          "wo_bbox_ap": 26.7954
+        },
+        "coco_o": {
+          "avg_bbox_ap": 17.2508,
+          "er": -0.6375,
+          "weather": 26.0606,
+          "painting": 25.551,
+          "handmake": 18.9548,
+          "cartoon": 13.1526,
+          "tattoo": 9.4568,
+          "sketch": 10.3293
+        },
+        "coco_c": {
+          "bbox_mpc": 21.5247,
+          "bbox_rpc": 54.1478,
+          "segm_mpc": 20.3002,
+          "segm_rpc": 53.036,
+          "boundary_mpc": 10.9557,
+          "boundary_rpc": 45.1724
+        },
+        "ocs_coco": {
+          "full_mpc": 16.8545,
+          "full_rpc": 42.3994,
+          "obj_mpc": 25.3525,
+          "obj_rpc": 63.777,
+          "bg_mpc": 36.0092,
+          "bg_rpc": 90.5852
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "b2f1d1495bc53ade1128247c06fbd684262ac465ffd1e83566e1ae8373540343",
+      "size_bytes": 186628192,
+      "num_tensors": 386
+    },
+    "mask_rcnn_identityformer_s36_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_1": {
+      "filename": "checkpoints/backbone_exploration/mask_rcnn_identityformer_s36_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_1.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_identityformer_s36_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_lsj.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "swin_mm_3x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.identityformer_s36.sa_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_identityformer_s36_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_1",
+        "experiment": "backbone_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 16
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + IdentityFormer-S36"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/4v0765t6",
+        "framework": "mask_rcnn",
+        "backbone": "identityformer_s36",
+        "neck": "fpn",
+        "optimizer": "AdamW",
+        "iter": 263880,
+        "seen_images": 4222080,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + IdentityFormer-S36",
+            "MetaFormer identity-mixer baseline"
+          ]
+        },
+        "epoch": 36
+      },
+      "complexity": {
+        "params_m": 50.4466,
+        "backbone_params_m": 30.2792,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 276.4524,
+            "activations_m": 447.6471,
+            "val_ms": 43.82,
+            "train_ms": 169.93,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 271.5561,
+            "activations_m": 438.3033,
+            "val_ms": 43.5,
+            "train_ms": 167.66,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 39.0365,
+          "segm_ap": 36.7305,
+          "boundary_ap": 22.6671
+        },
+        "sama_coco": {
+          "bbox_ap": 37.9311,
+          "segm_ap": 36.0481,
+          "boundary_ap": 24.3755
+        },
+        "coco_rem": {
+          "bbox_ap": 38.5772,
+          "segm_ap": 39.6019,
+          "boundary_ap": 27.731
+        },
+        "nao": {
+          "bbox_ap": 20.5224,
+          "wo_bbox_ap": 26.3258
+        },
+        "coco_o": {
+          "avg_bbox_ap": 13.7389,
+          "er": -3.8275,
+          "weather": 27.1012,
+          "painting": 19.1438,
+          "handmake": 13.6284,
+          "cartoon": 11.5691,
+          "tattoo": 4.3272,
+          "sketch": 6.6639
+        },
+        "coco_c": {
+          "bbox_mpc": 19.8382,
+          "bbox_rpc": 50.8196,
+          "segm_mpc": 18.3355,
+          "segm_rpc": 49.919,
+          "boundary_mpc": 9.7946,
+          "boundary_rpc": 43.2108
+        },
+        "ocs_coco": {
+          "full_mpc": 14.0863,
+          "full_rpc": 36.0851,
+          "obj_mpc": 20.9131,
+          "obj_rpc": 53.5733,
+          "bg_mpc": 32.5707,
+          "bg_rpc": 83.4366
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "6e224294d3ce94c3eff8d6db59439045b8e15e3a29584e594e08cad415bae8e7",
+      "size_bytes": 201824656,
+      "num_tensors": 326
+    },
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_d2_rcnn_d2_1x": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_d2_rcnn_d2_1x.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_ms_d2.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "rcnn_d2_1x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv1_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_d2_rcnn_d2_1x",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 17
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (D2 1x)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/sw83vm06",
+        "framework": "mask_rcnn",
+        "backbone": "r50",
+        "neck": "fpn",
+        "optimizer": "SGD",
+        "iter": 87960,
+        "seen_images": 1407360,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (D2 1x)",
+            "1x Detectron2 SGD schedule"
+          ]
+        },
+        "epoch": 12
+      },
+      "complexity": {
+        "params_m": 44.3963,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.4053,
+            "activations_m": 349.3431,
+            "val_ms": 21.42,
+            "train_ms": 68.07,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.7913,
+            "activations_m": 342.3033,
+            "val_ms": 21.32,
+            "train_ms": 68.47,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 38.4528,
+          "segm_ap": 34.9126,
+          "boundary_ap": 21.0317
+        },
+        "sama_coco": {
+          "bbox_ap": 37.2885,
+          "segm_ap": 33.9164,
+          "boundary_ap": 22.1809
+        },
+        "coco_rem": {
+          "bbox_ap": 37.8341,
+          "segm_ap": 36.9227,
+          "boundary_ap": 25.1845
+        },
+        "nao": {
+          "bbox_ap": 19.6195,
+          "wo_bbox_ap": 24.343
+        },
+        "coco_o": {
+          "avg_bbox_ap": 16.7946,
+          "er": -0.5092,
+          "weather": 25.2363,
+          "painting": 24.0841,
+          "handmake": 16.658,
+          "cartoon": 13.9554,
+          "tattoo": 10.375,
+          "sketch": 10.4585
+        },
+        "coco_c": {
+          "bbox_mpc": 18.9958,
+          "bbox_rpc": 49.4003,
+          "segm_mpc": 16.8386,
+          "segm_rpc": 48.2309,
+          "boundary_mpc": 8.8507,
+          "boundary_rpc": 42.0826
+        },
+        "ocs_coco": {
+          "full_mpc": 14.4889,
+          "full_rpc": 37.6796,
+          "obj_mpc": 22.1573,
+          "obj_rpc": 57.6221,
+          "bg_mpc": 33.1552,
+          "bg_rpc": 86.2233
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "161e03bf958d83f4a71374102a4d748298b14c2a9953e46fa7a388a2be1e340d",
+      "size_bytes": 177838456,
+      "num_tensors": 360
+    },
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_mm_1x": {
+      "filename": "checkpoints/baseline_exploration/mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_mm_1x.safetensors",
+      "config": {
+        "model": "mask_rcnn/mask_rcnn_r50_fpn.py",
+        "dataset": "ms_coco.py",
+        "dataloader": "dataloader.py",
+        "train_pipeline": "train_hflip.py",
+        "test_pipeline": "test_se_800.py",
+        "schedule": "rcnn_mm_1x.py",
+        "amp": false,
+        "eval_seeds": null,
+        "backbone_weights": "mmdet.resnet50.tv1_in1k",
+        "seed": 0,
+        "sampler_seed": 0,
+        "data_seed": 0
+      },
+      "metadata": {
+        "run_name": "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_mm_1x",
+        "experiment": "baseline_exploration",
+        "paper_studies": [
+          "additional_models"
+        ],
+        "study_order": {
+          "additional_models": 18
+        },
+        "display_names": {
+          "additional_models": "Mask R-CNN + ResNet-50 (MM 1x)"
+        },
+        "init": "SL",
+        "wandb_url": "https://wandb.ai/theodoridis/robust-detection-baselines/runs/f0tt50xs",
+        "framework": "mask_rcnn",
+        "backbone": "r50",
+        "neck": "fpn",
+        "optimizer": "SGD",
+        "iter": 87960,
+        "seen_images": 1407360,
+        "study_labels": {
+          "additional_models": [
+            "Mask R-CNN + ResNet-50 (MM 1x)",
+            "1x MMDetection SGD schedule"
+          ]
+        },
+        "epoch": 12
+      },
+      "complexity": {
+        "params_m": 44.3963,
+        "backbone_params_m": 23.508,
+        "paper_input_size": "1024x1024",
+        "by_input_size": {
+          "1024x1024": {
+            "macs_g": 264.4053,
+            "activations_m": 349.3431,
+            "val_ms": 21.42,
+            "train_ms": 68.07,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          },
+          "1280x800": {
+            "macs_g": 259.7913,
+            "activations_m": 342.3033,
+            "val_ms": 21.32,
+            "train_ms": 68.47,
+            "benchmark_gpu": "NVIDIA A100-SXM4-40GB"
+          }
+        }
+      },
+      "licensing": {
+        "weights_license": "Apache-2.0",
+        "code_license": "Apache-2.0",
+        "pretrained_weights_license": "Apache-2.0 / MIT",
+        "commercial_use_restricted": false,
+        "dataset_terms": "Pretrained on ImageNet (non-commercial research/educational terms); fine-tuned on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+      },
+      "metrics": {
+        "ms_coco": {
+          "bbox_ap": 37.9378,
+          "segm_ap": 34.5658,
+          "boundary_ap": 20.665
+        },
+        "sama_coco": {
+          "bbox_ap": 36.8285,
+          "segm_ap": 33.4373,
+          "boundary_ap": 21.7356
+        },
+        "coco_rem": {
+          "bbox_ap": 37.3504,
+          "segm_ap": 36.2492,
+          "boundary_ap": 24.5253
+        },
+        "nao": {
+          "bbox_ap": 20.4195,
+          "wo_bbox_ap": 24.9048
+        },
+        "coco_o": {
+          "avg_bbox_ap": 16.4952,
+          "er": -0.5768,
+          "weather": 25.8854,
+          "painting": 23.6071,
+          "handmake": 16.438,
+          "cartoon": 13.4921,
+          "tattoo": 10.4349,
+          "sketch": 9.1137
+        },
+        "coco_c": {
+          "bbox_mpc": 19.1544,
+          "bbox_rpc": 50.4891,
+          "segm_mpc": 17.0139,
+          "segm_rpc": 49.2217,
+          "boundary_mpc": 8.8129,
+          "boundary_rpc": 42.6466
+        },
+        "ocs_coco": {
+          "full_mpc": 14.3503,
+          "full_rpc": 37.8258,
+          "obj_mpc": 22.0104,
+          "obj_rpc": 58.017,
+          "bg_mpc": 32.7934,
+          "bg_rpc": 86.4399
+        }
+      },
+      "training_env": {
+        "gpus": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "num_gpus": 8,
+        "python": "3.11.10",
+        "pytorch": "2.4.0+cu121",
+        "torchvision": "0.19.0+cu121",
+        "cuda": "12.1",
+        "cudnn": "90.1",
+        "mmengine": "0.10.5",
+        "deterministic": true
+      },
+      "sha256": "e887a133bafbf27e36facd82db39ddb197ea925dfe926b3b660bdd01a7642f68",
+      "size_bytes": 177838456,
+      "num_tensors": 360
     }
   }
 }

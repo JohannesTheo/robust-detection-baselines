@@ -420,6 +420,28 @@ MICRO_LLRD_CONTROLS: List[Tuple[str, str]] = [
 
 MICRO_SUBSTUDIES = ("droppath_ablation", "llrd_ablation", "llrd_control_pairs")
 
+# Additional exploratory / auxiliary models (not included in paper tables; brings total to 276 = 275+)
+ADDITIONAL_MODELS: List[Tuple[str, str, str]] = [
+    ("deta_4s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DETA (4-scale) + ResNet-50", "4s variant (vs. 5ds default)"),
+    ("mask_rcnn_transnext_t_srx2_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + TransNeXt-T (srx2)", "2× spatial reduction"),
+    ("mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_hflip_swin_mm_3x_amp", "Mask R-CNN + TransNeXt-B", "HFlip (vs. LSJ)"),
+    ("cascade_mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Cascade Mask R-CNN v2 (LN) + ResNet-50", "LayerNorm head (vs. SyncBN)"),
+    ("mask_rcnn_vildet_s_sfp_nx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ViLDet-S (xLSTM)", "LSJ without p1024 (no COCO-C)"),
+    ("mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Mask R-CNN v2 (LN) + ResNet-50", "LayerNorm head (vs. SyncBN)"),
+    ("mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "Mask R-CNN + Vim-S (vl_in1k, _1)", "Non-FT Vim-S weights"),
+    ("mask_rcnn_r50lnaa_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (LN after act)", "Diagnostic norm test (no COCO-C)"),
+    ("mask_rcnn_r50f_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (unfrozen)", "frozen_stages=-1"),
+    ("mask_rcnn_r50lnba_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (LN before act)", "Diagnostic norm test (no COCO-C)"),
+    ("mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + Vim-S (vl_in1k)", "Non-FT Vim-S weights"),
+    ("mask_rcnn_r50w_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (no BN WD)", "bn decay_mult=0"),
+    ("mask_rcnn_r50na_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (before act)", "Diagnostic test (no COCO-C)"),
+    ("sparse_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Sparse R-CNN (100p, BN) + ResNet-50", "100p non-SBN (no COCO-C/OCS)"),
+    ("solo_v2_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "SOLO v2 (BN) + ResNet-50", "Non-SBN variant"),
+    ("mask_rcnn_identityformer_s36_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_1", "Mask R-CNN + IdentityFormer-S36", "MetaFormer identity-mixer baseline"),
+    ("mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_d2_rcnn_d2_1x", "Mask R-CNN + ResNet-50 (D2 1x)", "1x Detectron2 SGD schedule"),
+    ("mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_mm_1x", "Mask R-CNN + ResNet-50 (MM 1x)", "1x MMDetection SGD schedule"),
+]
+
 ALL_STUDIES = (
     "backbone_exploration",
     "framework_exploration",
@@ -432,6 +454,7 @@ ALL_STUDIES = (
     "query_ablation",
     "neck_exploration",
     "micro_ablations",
+    "additional_models",
 )
 
 CSV_METRICS: Dict[str, List[Tuple[str, str, float]]] = {
@@ -589,6 +612,9 @@ def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
         ):
             for i, (rn, bb_disp) in enumerate(sub_rows, 1):
                 _add(rn, sub_key, i, bb_disp, study_cols=[bb_disp])
+    if "additional_models" in studies:
+        for i, (rn, disp, note) in enumerate(ADDITIONAL_MODELS, 1):
+            _add(rn, "additional_models", i, disp, study_cols=[disp, note])
     return catalog
 
 
@@ -1454,7 +1480,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--studies", nargs="+", default=list(ALL_STUDIES),
         choices=list(ALL_STUDIES),
-        help="Paper studies to export (default: all 11 curated studies = 258 unique models).",
+        help="Paper studies to export (default: all 12 studies = 276 unique models).",
     )
     parser.add_argument("--runs", nargs="+", default=None, help="Optional subset of run_names (e.g., for smoke testing).")
     parser.add_argument("--repo-id", type=str, default="JohannesTheo/robust-detection-baselines", help="HF repo ID.")

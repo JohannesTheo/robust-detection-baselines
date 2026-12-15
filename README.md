@@ -25,7 +25,7 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 ## Model Zoo
 
 - **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All 298 training and evaluation runs (public logs, curves, and full metric breakdowns).
-- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (258 models live across Backbones, Frameworks, Scale, Combinations & Ablations).
+- **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (276 models live across Backbones, Frameworks, Scale, Combinations, Ablations & Additional Exploratory Models).
 
 ### Backbone Exploration (Mask R-CNN + Backbone)
 
@@ -80,6 +80,7 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 - **[Query & Feature-Scale Ablations (15 models)](model_zoo/query.md)** — default vs. 5-scale / 900-query comparisons for query-based detectors
 - **[Neck & Feature-Pyramid Ablations (17 models)](model_zoo/neck.md)** — SFP vs. FPN comparisons for plain ViT, Vim, and Robust-ResNet backbones
 - **[Training Micro-Ablations: DropPath & LLRD (56 models)](model_zoo/micro_ablations.md)** — separate tables for DropPath sweeps, LLRD sweeps, and LLRD on/off control pairs
+- **[Additional Exploratory Models — Not in Paper (18 models)](model_zoo/additional.md)** — auxiliary runs trained alongside the main benchmark (not included in the paper tables)
 
 *All scores follow the main paper tables under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space).*
 

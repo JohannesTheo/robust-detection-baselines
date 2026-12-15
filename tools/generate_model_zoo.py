@@ -173,6 +173,16 @@ ABLATION_PAGES: List[Dict[str, Any]] = [
         "intro": "Separate tables for the **DropPath** rate sweep, the **LLRD** sweep shown in the paper, and additional **LLRD on/off control pairs** (Mask R-CNN, 3x LSJ). Exact `DropPath` and `LLRD` values are parsed directly from each model config.",
         "footnote": "*Evaluated under `val.se_800` (0–100 scale). `LLRD = off` disables layer-wise learning rate decay; models shared between DropPath and LLRD sweeps link to the same single checkpoint on Hugging Face.*",
     },
+    {
+        "study": "additional_models",
+        "file": "additional.md",
+        "title": "Additional Exploratory Models (Not in Paper)",
+        "hf_summary": "Additional Exploratory Models (not included in paper tables)",
+        "cols": [("Model", "---"), ("Note", "---")],
+        "sort_by_ap": True,
+        "intro": "Auxiliary and exploratory models trained alongside the main benchmark studies (contributing to the 275+ models trained in this project) that were **not included in the paper tables**. A few diagnostic runs have partial OOD evaluations (`—`).",
+        "footnote": "*Not included in the paper tables; sorted by MS-COCO bbox AP (`val.se_800`, 0–100 scale). `—` indicates benchmarks not evaluated for that exploratory run.*",
+    },
 ]
 ABLATION_BY_STUDY: Dict[str, Dict[str, Any]] = {}
 for _cfg in ABLATION_PAGES:
