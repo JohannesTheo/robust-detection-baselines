@@ -13,18 +13,22 @@ Official codebase for the paper **"Robustness and Out-of-Distribution Generaliza
 
 ## Overview
 
-This repository provides improved and aligned baselines for object detection and instance segmentation. Each model is trained on MS-COCO and evaluated on MS-COCO val2017, SAMA-COCO, COCO-ReM. In addition, each model is evaluated on 4 robustness and ood benchmarks: NAO, COCO-O, COCO-C, and OCS-COCO (including Boundary-IoU and TIDE error breakdowns).
+This repository provides improved and aligned baselines for object detection and instance segmentation. Each model is trained on MS-COCO and evaluated on MS-COCO val2017, SAMA-COCO, and COCO-ReM. In addition, each model is evaluated on 4 robustness and OOD benchmarks: NAO, COCO-O, COCO-C, and OCS-COCO (including Boundary-IoU and TIDE error breakdowns).
 
 The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluation, and integrates many external methods not included in MMDetection 3 or other popular libraries such as `timm`. For a complete feature list see [Features](#features).
 
 > [!NOTE]
-> All models, experiments, and core code were ported and implemented manually. Codebase cleanup, documentation, and license/attribution compilation for the public release were assisted by an LLM and reviewed by the authors.
+> Every model in this repository has full evaluation metrics across **3 COCO `val2017` annotation sets** and **4 robustness & OOD datasets** (including Boundary-IoU and TIDE error breakdowns):
+> - **Annotations (`val2017`):** MS-COCO, SAMA-COCO, COCO-ReM
+> - **Robustness & OOD datasets:** NAO (with & without OOD images), COCO-O (6 natural shift domains), COCO-C (15 corruptions × 5 severities), OCS-COCO (stylized full image, objects, and background)
+>
+> The Model Zoo tables below show the main paper metrics; complete results (including SAMA-COCO, COCO-ReM, per-domain COCO-O, and complexity/licensing metadata) are available in [`robdet/hub/manifest.json`](robdet/hub/manifest.json), embedded in each `.safetensors` header, and logged on [Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines).
 
 ---
 
 ## Model Zoo
 
-- **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All 298 training and evaluation runs (public logs, curves, and full metric breakdowns).
+- **[Weights & Biases](https://wandb.ai/theodoridis/robust-detection-baselines):** All training and evaluation runs (public logs, curves, and full metric breakdowns).
 - **[Hugging Face](https://huggingface.co/JohannesTheo/robust-detection-baselines):** Pretrained `.safetensors` checkpoints (275 models live across Backbones, Frameworks, Scale, Combinations, Ablations & Additional Exploratory Models).
 
 ### Backbone Exploration (Mask R-CNN + Backbone)
@@ -82,7 +86,7 @@ The core package, `robdet`, extends MMDetection 3, supports Detectron2 evaluatio
 - **[Training Micro-Ablations: DropPath & LLRD (56 models)](model_zoo/micro_ablations.md)** — separate tables for DropPath sweeps, LLRD sweeps, and LLRD on/off control pairs
 - **[Additional Exploratory Models — Not in Paper (17 models)](model_zoo/additional.md)** — auxiliary runs trained alongside the main benchmark (not included in the paper tables)
 
-*All scores follow the main paper tables under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space).*
+*All scores follow the main paper tables under the shortest-edge 800 resize protocol (`1333×800`, logged as `val.se_800`, 0–100 scale): AP<sup>b</sup>/AP<sup>m</sup>/AP<sup>o</sup> = bbox / mask / boundary AP; NAO w/o = without OOD images; ER = effective robustness; OCS-obj = OCS-COCO stylized objects (feature space). Additional metrics (SAMA-COCO, COCO-ReM, per-domain COCO-O, full COCO-C / OCS-COCO) and complexity/licensing metadata are available in [`robdet/hub/manifest.json`](robdet/hub/manifest.json), `.safetensors` headers, and W&B.*
 
 ---
 
