@@ -1,6 +1,7 @@
 # robust-detection-baselines
 
 [![Paper (TMLR)](https://img.shields.io/badge/TMLR-OpenReview-b31b1b.svg)](https://openreview.net/forum?id=M2Kw5EHTsC)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.22626-b31b1b.svg)](https://arxiv.org/abs/2612.22626)
 [![License: Apache-2.0](https://img.shields.io/badge/Code%20License-Apache--2.0%20%2B%20Third--Party-blue.svg)](licenses/THIRD_PARTY.md)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20Zoo-ffd21e.svg)](https://huggingface.co/JohannesTheo/robust-detection-baselines)
 [![Weights & Biases](https://img.shields.io/badge/W%26B-Benchmark%20Logs-FFBE00.svg)](https://wandb.ai/theodoridis/robust-detection-baselines)
