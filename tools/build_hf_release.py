@@ -420,13 +420,12 @@ MICRO_LLRD_CONTROLS: List[Tuple[str, str]] = [
 
 MICRO_SUBSTUDIES = ("droppath_ablation", "llrd_ablation", "llrd_control_pairs")
 
-# Additional exploratory / auxiliary models (not included in paper tables; brings total to 276 = 275+)
+# Additional exploratory / auxiliary models (not included in paper tables; brings total to 275)
 ADDITIONAL_MODELS: List[Tuple[str, str, str]] = [
     ("deta_4s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DETA (4-scale) + ResNet-50", "4s variant (vs. 5ds default)"),
     ("mask_rcnn_transnext_t_srx2_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + TransNeXt-T (srx2)", "2× spatial reduction"),
     ("mask_rcnn_transnext_b_fpn_tx_in1k_ms_coco_0_0_0_hflip_swin_mm_3x_amp", "Mask R-CNN + TransNeXt-B", "HFlip (vs. LSJ)"),
     ("cascade_mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Cascade Mask R-CNN v2 (LN) + ResNet-50", "LayerNorm head (vs. SyncBN)"),
-    ("mask_rcnn_vildet_s_sfp_nx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ViLDet-S (xLSTM)", "LSJ without p1024 (no COCO-C)"),
     ("mask_rcnn_v2_ln_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Mask R-CNN v2 (LN) + ResNet-50", "LayerNorm head (vs. SyncBN)"),
     ("mask_rcnn_vim_s_sfp_vl_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "Mask R-CNN + Vim-S (vl_in1k, _1)", "Non-FT Vim-S weights"),
     ("mask_rcnn_r50lnaa_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Mask R-CNN + ResNet-50 (LN after act)", "Diagnostic norm test (no COCO-C)"),
@@ -1480,7 +1479,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--studies", nargs="+", default=list(ALL_STUDIES),
         choices=list(ALL_STUDIES),
-        help="Paper studies to export (default: all 12 studies = 276 unique models).",
+        help="Paper studies to export (default: all 12 studies = 275 unique models).",
     )
     parser.add_argument("--runs", nargs="+", default=None, help="Optional subset of run_names (e.g., for smoke testing).")
     parser.add_argument("--repo-id", type=str, default="JohannesTheo/robust-detection-baselines", help="HF repo ID.")
