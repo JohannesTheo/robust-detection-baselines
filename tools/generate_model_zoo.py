@@ -81,6 +81,143 @@ Unless listed in the restricted table below, checkpoints released here are provi
 """
 
 
+ABLATION_PAGES: List[Dict[str, Any]] = [
+    {
+        "study": "hyperparameter_search",
+        "file": "hyperparams.md",
+        "title": "Hyperparameter & Baseline Search",
+        "hf_summary": "Hyperparameter & Baseline Search (Mask R-CNN + ResNet-50 recipes)",
+        "cols": [("Variant", "---")],
+        "sort_by_ap": True,
+        "intro": "ResNet-50 Mask R-CNN baseline exploration comparing normalization (`BN`, `FrozenBN`, `SyncBN`), ImageNet initializations (`Random`, `TV1`, `TV2`), augmentation pipelines (`HFlip`, `MS-MM`, `MS-D2`, `MS-DETR`, `LSJ`), optimizers (`SGD`, `AdamW`), schedules, and mixed precision (`AMP`), sorted by MS-COCO bbox AP.",
+        "footnote": "*All models evaluated under `val.se_800` (0–100 scale). `SyncBN · TV2 · LSJ · AdamW 3x` is the aligned Mask R-CNN ResNet-50 baseline used throughout the main studies.*",
+    },
+    {
+        "study": "noise_exploration",
+        "file": "noise.md",
+        "title": "Multi-Seed Variance (Noise Exploration)",
+        "hf_summary": "Multi-Seed Variance / Noise Exploration (5 seeds across 7 models)",
+        "cols": [("Model", "---"), ("Seed", ":---:")],
+        "sort_by_ap": False,
+        "intro": "Multi-seed runs (`0_0_0` through `4_4_4` for model, sampler, and dataloader seeds) measuring training variance across 5 Mask R-CNN backbones and 3 detection frameworks.",
+        "footnote": "*Grouped by model across 5 independent random seeds (`0_0_0`–`4_4_4`), evaluated under `val.se_800` (0–100 scale).*",
+    },
+    {
+        "study": "bn_exploration",
+        "file": "normalization.md",
+        "title": "Normalization Ablations (BN / FrozenBN / SyncBN)",
+        "hf_summary": "Normalization Ablations (BN / FrozenBN / SyncBN)",
+        "cols": [("Backbone", "---"), ("Norm", ":---:")],
+        "sort_by_ap": False,
+        "intro": "Comparison of Batch Normalization (`BN`), Frozen Batch Normalization (`FrozenBN`), and Synchronized Batch Normalization (`SyncBN`) across Mask R-CNN backbones (3x LSJ).",
+        "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale).*",
+    },
+    {
+        "study": "window_exploration",
+        "file": "window.md",
+        "title": "Window Size & Receptive Field Ablations",
+        "hf_summary": "Window Size & Receptive Field Ablations (HorNet, MaxViT, FocalNet, Swin-v2)",
+        "cols": [("Backbone", "---"), ("Window / RF", "---")],
+        "sort_by_ap": False,
+        "intro": "Effect of window size and receptive-field design across HorNet-T (`7×7` vs. Global Filter), MaxViT-T (`w7`/`w28`/`w32`), FocalNet-T (`SRF`/`LRF`), and Swin-v2-T (`w8`/`w16`) with Mask R-CNN (3x LSJ).",
+        "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale). Params (M) and MACs (G) measured at 1024×1024 (896×896 for MaxViT-T).*",
+    },
+    {
+        "study": "query_ablation",
+        "file": "query.md",
+        "title": "Query & Feature-Scale Ablations",
+        "hf_summary": "Query & Feature-Scale Ablations (default vs. 5-scale / 900-query)",
+        "cols": [("Framework", "---"), ("Setting", "---")],
+        "sort_by_ap": True,
+        "intro": "Comparison of default multi-scale / query configurations against aligned 5-scale (`5ds`) / 900-query (DETA-style) configurations across query-based detectors (ResNet-50 SyncBN, 3x LSJ), sorted by MS-COCO bbox AP as in the paper table.",
+        "footnote": "*Sorted by MS-COCO bbox AP (matching the paper table), evaluated under `val.se_800` (0–100 scale).*",
+    },
+    {
+        "study": "neck_exploration",
+        "file": "neck.md",
+        "title": "Neck & Feature-Pyramid Ablations",
+        "hf_summary": "Neck & Feature-Pyramid Ablations (SFP vs. FPN-4s / FP-FPN / FPN-lm)",
+        "cols": [("Backbone", "---"), ("Neck", "---")],
+        "sort_by_ap": False,
+        "intro": "Feature pyramid comparisons (`SFP` vs. `FPN-4s`, plus `FP-FPN`, `FPN-lm`, `FPN`, `SFP` for Robust-ResNet) across plain-backbone and isotropic detectors (Mask R-CNN, 3x LSJ).",
+        "footnote": "*Grouped by backbone, evaluated under `val.se_800` (0–100 scale).*",
+    },
+    {
+        "study": "micro_ablations",
+        "file": "micro_ablations.md",
+        "title": "Training Micro-Ablations (DropPath & LLRD)",
+        "hf_summary": "Training Micro-Ablations (DropPath & LLRD sweeps + control pairs)",
+        "subtables": [
+            {
+                "study": "droppath_ablation",
+                "heading": "DropPath Rate Sweep",
+                "cols": [("Backbone", "---"), ("DropPath", ":---:"), ("LLRD", ":---:")],
+                "sort_by_ap": False,
+                "intro": "Stochastic depth (`DropPath`) sweep across the 6 Mask R-CNN backbones evaluated in the paper (`0.0`–`0.4`, plus `0.5` for TransNeXt-T), including each backbone's default configuration.",
+            },
+            {
+                "study": "llrd_ablation",
+                "heading": "Layer-wise Learning Rate Decay (LLRD) Sweep",
+                "cols": [("Backbone", "---"), ("LLRD", ":---:"), ("DropPath", ":---:")],
+                "sort_by_ap": False,
+                "intro": "LLRD sweep (`0.6`, `0.7`, `0.8`, `0.9`, and `off`) across the 4 ViT backbones evaluated in the paper.",
+            },
+            {
+                "study": "llrd_control_pairs",
+                "heading": "Additional LLRD On/Off Control Pairs",
+                "cols": [("Backbone", "---"), ("LLRD", ":---:"), ("DropPath", ":---:")],
+                "sort_by_ap": False,
+                "intro": "Additional control comparisons toggling each backbone's default LLRD (`0.95` or `0.85`) on vs. off.",
+            },
+        ],
+        "intro": "Separate tables for the **DropPath** rate sweep, the **LLRD** sweep shown in the paper, and additional **LLRD on/off control pairs** (Mask R-CNN, 3x LSJ). Exact `DropPath` and `LLRD` values are parsed directly from each model config.",
+        "footnote": "*Evaluated under `val.se_800` (0–100 scale). `LLRD = off` disables layer-wise learning rate decay; models shared between DropPath and LLRD sweeps link to the same single checkpoint on Hugging Face.*",
+    },
+]
+ABLATION_BY_STUDY: Dict[str, Dict[str, Any]] = {}
+for _cfg in ABLATION_PAGES:
+    ABLATION_BY_STUDY[_cfg["study"]] = _cfg
+    for _sub in _cfg.get("subtables", ()):
+        ABLATION_BY_STUDY[_sub["study"]] = _sub
+
+
+def _render_ablation_sections(
+    manifest: Dict[str, Any],
+    ab: Dict[str, Any],
+    repo_id: str,
+    link_mode: str,
+    heading_level: str = "##",
+) -> Tuple[int, List[str]]:
+    """Render one ablation page (single table or multi-table sub-sections).
+
+    Returns ``(unique_model_count, markdown_lines)``.
+    """
+    subtables = ab.get("subtables")
+    if not subtables:
+        ents = _study_entries(manifest, ab["study"])
+        if not ents:
+            return 0, []
+        return len(ents), [render_study_table(ents, ab["study"], repo_id=repo_id, link_mode=link_mode)]
+
+    seen_ids = set()
+    lines: List[str] = []
+    for sub in subtables:
+        ents = _study_entries(manifest, sub["study"])
+        if not ents:
+            continue
+        seen_ids.update(mid for mid, _ in ents)
+        if lines:
+            lines.append("")
+        lines.extend([
+            f"{heading_level} {sub['heading']} ({len(ents)} Models)",
+            "",
+            sub["intro"],
+            "",
+            render_study_table(ents, sub["study"], repo_id=repo_id, link_mode=link_mode),
+        ])
+    return len(seen_ids), lines
+
+
 def _study_entries(manifest: Dict[str, Any], study: str) -> List[Tuple[str, Dict[str, Any]]]:
     """Return manifest entries belonging to ``study`` in paper table order."""
     items = [
@@ -88,15 +225,19 @@ def _study_entries(manifest: Dict[str, Any], study: str) -> List[Tuple[str, Dict
         for model_id, entry in manifest.get("models", {}).items()
         if study in entry.get("metadata", {}).get("paper_studies", [])
     ]
-    if study in ("scale_exploration", "backbone_x_framework"):
+    sort_by_ap = (
+        study in ("backbone_exploration", "framework_exploration")
+        or ABLATION_BY_STUDY.get(study, {}).get("sort_by_ap", False)
+    )
+    if sort_by_ap:
+        items.sort(key=lambda kv: (_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0), reverse=True)
+    else:
         items.sort(
             key=lambda kv: (
                 kv[1].get("metadata", {}).get("study_order", {}).get(study, 10**9),
                 -(_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0),
             )
         )
-    else:
-        items.sort(key=lambda kv: (_get_metric(kv[1], "ms_coco", "bbox_ap") or -1.0), reverse=True)
     return items
 
 
@@ -114,6 +255,7 @@ def render_study_table(
     """
     is_backbone = study in ("backbone_exploration", "scale_exploration")
     is_combo = study == "backbone_x_framework"
+    ablation_cfg = ABLATION_BY_STUDY.get(study)
     baseline_display = "ResNet-50" if is_backbone else ("Mask R-CNN" if study == "framework_exploration" else None)
 
     # Best rounded 1dp value per metric column (for bolding)
@@ -122,7 +264,10 @@ def render_study_table(
         vals = [round(float(v), 1) for _, e in entries if (v := _get_metric(e, bench, key)) is not None]
         best[(bench, key)] = max(vals) if vals else None
 
-    if is_combo:
+    if ablation_cfg:
+        headers = ["W&B", "HF", "#"] + [c for c, _ in ablation_cfg["cols"]]
+        align = [":---:", ":---:", "---:"] + [a for _, a in ablation_cfg["cols"]]
+    elif is_combo:
         headers = ["W&B", "HF", "#", "Backbone", "Framework", "Sched"]
         align = [":---:", ":---:", "---:", "---", "---", ":---:"]
     else:
@@ -158,7 +303,12 @@ def render_study_table(
             hf_cell = f"[ckpt](https://huggingface.co/{repo_id}/blob/main/{filename})"
             cfg_cell = f"[cfg](../configs/models/{cfg['model']})"
 
-        if is_combo:
+        if ablation_cfg:
+            labels = list(meta.get("study_labels", {}).get(study) or [display_names.get(study, meta.get("run_name", ""))])
+            if study == "hyperparameter_search" and meta.get("run_name") == "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x":
+                labels[0] = f"**{labels[0]}** *(Baseline)*"
+            row = [wb_cell, hf_cell, str(idx)] + labels
+        elif is_combo:
             bb_name = meta.get("backbone_display") or meta.get("backbone", "")
             fw_name = meta.get("framework_display") or meta.get("framework", "")
             sched_lbl = meta.get("schedule_label") or ("1x" if "1x" in cfg.get("schedule", "") else "3x")
@@ -319,13 +469,33 @@ def generate_hf_card(manifest: Dict[str, Any], out_path: Path) -> None:
     if cb_entries:
         cb_noun = "Model" if len(cb_entries) == 1 else "Models"
         sections.extend([
-            f"### Backbone × Framework Combinations ({len(cb_entries)} {cb_noun} — 5×5 Grid 1x LSJ + 3x Align-DETR + TransNeXt-B)",
+            f"### Backbone × Framework Combinations ({len(cb_entries)} {cb_noun} — 5×5 Grid, 1x) + Align-DETR TransNeXt-B (3x)",
             "",
             render_study_table(cb_entries, "backbone_x_framework", repo_id=repo_id, link_mode="hf"),
             "",
             "*Grouped by backbone: 5×5 backbone × framework combinations trained with 1x LSJ, plus Align-DETR + TransNeXt-B trained with 3x LSJ.*",
             "",
         ])
+
+    ablation_blocks = [
+        (ab, *_render_ablation_sections(manifest, ab, repo_id=repo_id, link_mode="hf", heading_level="####"))
+        for ab in ABLATION_PAGES
+    ]
+    ablation_blocks = [(ab, count, body) for ab, count, body in ablation_blocks if count]
+    if ablation_blocks:
+        sections.extend(["### Ablations & Additional Studies", ""])
+        for ab, count, body in ablation_blocks:
+            sections.extend([
+                "<details>",
+                f"<summary><strong>{ab['hf_summary']} ({count} models)</strong></summary>",
+                "",
+                *body,
+                "",
+                ab["footnote"],
+                "",
+                "</details>",
+                "",
+            ])
 
     ckpt_dirs = sorted({
         Path(e["filename"]).parent.name
@@ -500,6 +670,37 @@ def update_github_model_zoo(manifest: Dict[str, Any], repo_root: Path = REPO_ROO
     )
     if n_cb:
         print(f"  Generated model_zoo/combinations.md ({n_cb} models)")
+
+    for ab in ABLATION_PAGES:
+        count, body = _render_ablation_sections(manifest, ab, repo_id=repo_id, link_mode="github", heading_level="##")
+        if not count:
+            continue
+        out_path = repo_root / "model_zoo" / ab["file"]
+        nav_links = (
+            "[← Back to README](../README.md#model-zoo) · "
+            "[Backbones (44)](backbones.md) · [Frameworks (33)](frameworks.md) · "
+            "[Scale (28)](scale.md) · [Combinations (26)](combinations.md)"
+        )
+        intro = (
+            f"{ab['intro']} Per-run logs are linked on "
+            f"[Weights & Biases]({WANDB_PROJECT_URL}), and pretrained `.safetensors` checkpoints are hosted on "
+            f"[Hugging Face](https://huggingface.co/{repo_id})."
+        )
+        content = "\n".join([
+            f"# {ab['title']} ({count} Models)",
+            "",
+            nav_links,
+            "",
+            intro,
+            "",
+            *body,
+            "",
+            ab["footnote"],
+            "",
+        ])
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(content, encoding="utf-8")
+        print(f"  Generated model_zoo/{ab['file']} ({count} models)")
 
 
 def main() -> None:

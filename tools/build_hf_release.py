@@ -209,7 +209,230 @@ BACKBONE_X_FRAMEWORK: List[Tuple[str, str, str, str]] = [
     ("mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_1x", "ResNet-50", "Mask R-CNN", "1x"),
 ]
 
-ALL_STUDIES = ("backbone_exploration", "framework_exploration", "scale_exploration", "backbone_x_framework")
+# --- Round 3: 7 Curated Ablation Studies ---
+
+HYPERPARAMETER_SEARCH: List[str] = [
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_hflip_rcnn_mm_3x_1",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_rcnn_mm_3x_1",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_rcnn_mm_3x_amp_1",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_ms_detr_rcnn_mm_3x_1",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_ms_mm_rcnn_mm_3x_1",
+    "mask_rcnn_r50_fbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_random_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_hflip_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_ms_detr_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_ms_mm_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+    "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_1_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_2_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_tv_2x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_d2_rcnn_d2_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_mm_rcnn_mm_3x",
+    "mask_rcnn_r50_fpn_tv2_in1k_ms_coco_1_0_1_ms_mm_rcnn_mm_3x",
+    "mask_rcnn_r50_fbn_fpn_tv1_in1k_ms_coco_0_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_fbn_fpn_tv1_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_fpn_random_ms_coco_0_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_rcnn_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_hflip_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_detr_rcnn_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_detr_swin_mm_3x",
+    "mask_rcnn_r50_fpn_tv1_in1k_ms_coco_0_0_0_ms_mm_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_random_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_0_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_0_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_1_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_1_0_0_lsj_swin_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_2_0_0_lsj_rcnn_mm_3x",
+    "mask_rcnn_r50_sbn_fpn_tv1_in1k_ms_coco_2_0_0_lsj_swin_mm_3x",
+]
+
+NOISE_EXPLORATION: List[Tuple[str, str, str]] = [
+    (f"mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_{s}_{s}_{s}_lsj_swin_mm_3x_amp", "Mask R-CNN + BiFormer-S", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"mask_rcnn_cswin_t_fpn_ms_in1k_ms_coco_{s}_{s}_{s}_lsj_swin_mm_3x_amp", "Mask R-CNN + CSWin-T", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"mask_rcnn_fan_small_12_p4_hybrid_sbn_fpn_nv_in1k_ms_coco_{s}_{s}_{s}_lsj_swin_mm_3x_amp", "Mask R-CNN + FAN-S-Hybrid", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"mask_rcnn_slack_t_p4_w7_sbn_fpn_vg_in1k_ms_coco_{s}_{s}_{s}_lsj_swin_mm_3x_amp", "Mask R-CNN + SLaK-T", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_{s}_{s}_{s}_lsj_swin_mm_3x", "Mask R-CNN + ResNet-50", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"align_detr_r50_sbn_cm_tv2_in1k_ms_coco_{s}_{s}_{s}_lsj_p512_swin_mm_3x", "Align-DETR + ResNet-50", f"{s}_{s}_{s}")
+    for s in range(5)
+] + [
+    (f"deta_r50_sbn_cm_tv2_in1k_ms_coco_{s}_{s}_{s}_lsj_p512_swin_mm_3x", "DETA + ResNet-50", f"{s}_{s}_{s}")
+    for s in range(5)
+]
+
+BN_EXPLORATION: List[Tuple[str, str, str]] = [
+    ("mask_rcnn_biformer_s_sbn_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "BiFormer-S", "SyncBN"),
+    ("mask_rcnn_biformer_s_fpn_bi_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "BiFormer-S", "BN"),
+    ("mask_rcnn_smt_s_sbn_fpn_smt_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "SMT-S", "SyncBN"),
+    ("mask_rcnn_smt_s_fpn_smt_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "SMT-S", "BN"),
+    ("mask_rcnn_uniformer_s_sbn_fpn_uf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "UniFormer-S", "SyncBN"),
+    ("mask_rcnn_uniformer_s_fpn_uf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "UniFormer-S", "BN"),
+    ("mask_rcnn_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-50", "SyncBN"),
+    ("mask_rcnn_r50_fbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-50", "FrozenBN"),
+    ("mask_rcnn_r50_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "ResNet-50", "BN"),
+]
+
+WINDOW_EXPLORATION: List[Tuple[str, str, str]] = [
+    ("mask_rcnn_hornet_t_gf_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HorNet-T", "Global Filter (GF)"),
+    ("mask_rcnn_hornet_t_7x7_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HorNet-T", "7×7 Conv"),
+    ("mask_rcnn_maxvit_t_w32_sbn_fpn_tf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MaxViT-T", "Window 32"),
+    ("mask_rcnn_maxvit_t_w28_sbn_fpn_tf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MaxViT-T", "Window 28"),
+    ("mask_rcnn_maxvit_t_w7_sbn_fpn_tf_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "MaxViT-T", "Window 7"),
+    ("mask_rcnn_focalnet_t_p4_lrf_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "FocalNet-T", "Large RF (LRF)"),
+    ("mask_rcnn_focalnet_t_p4_srf_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "FocalNet-T", "Small RF (SRF)"),
+    ("mask_rcnn_swin_v2_t_p4_w16_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Swin-v2-T", "Window 16"),
+    ("mask_rcnn_swin_v2_t_p4_w8_fpn_ms_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "Swin-v2-T", "Window 8"),
+]
+
+QUERY_ABLATION: List[Tuple[str, str, str]] = [
+    ("ddq_detr_5s_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "DDQ-DETR", "5s · 900q (default)"),
+    ("ddq_detr_5ds_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DDQ-DETR", "5ds · 900q (DETA-style)"),
+    ("align_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "Align-DETR", "4s · 900q (default)"),
+    ("align_detr_5ds_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "Align-DETR", "5ds · 900q (DETA-style)"),
+    ("deta_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DETA", "5ds · 900q (default)"),
+    ("dino_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x_amp", "DINO", "4s · 900q (default)"),
+    ("dino_5ds_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DINO", "5ds · 900q (DETA-style)"),
+    ("co_detr_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "Co-DETR", "4s · 900q (default)"),
+    ("co_detr_5ds_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x_1", "Co-DETR", "5ds · 900q (DETA-style)"),
+    ("adamixer_300q_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_adamix_mm_3x", "AdaMixer", "4s · 300q (default)"),
+    ("adamixer_5ds_900q_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_adamix_mm_3x", "AdaMixer", "5ds · 900q (DETA-style)"),
+    ("deformable_detr++_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p256_swin_mm_3x", "Deformable DETR++", "4s · 300q (default)"),
+    ("deformable_detr++_5ds_900q_r50_sbn_cm_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "Deformable DETR++", "5ds · 900q (DETA-style)"),
+    ("diffusiondet_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "DiffusionDet", "4s · 500p (default)"),
+    ("diffusiondet_5ds_900p_r50_sbn_fpn_tv2_in1k_ms_coco_0_0_0_lsj_p512_swin_mm_3x", "DiffusionDet", "5ds · 900p (DETA-style)"),
+]
+
+NECK_EXPLORATION: List[Tuple[str, str, str]] = [
+    ("mask_rcnn_trvdet_s_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)", "SFP"),
+    ("mask_rcnn_trvdet_s_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "TrVDet-S (EVA-02)", "SFP (_1)"),
+    ("mask_rcnn_trvdet_s_fpn_4s_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)", "FPN-4s"),
+    ("mask_rcnn_vitdet_s_d3_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)", "SFP"),
+    ("mask_rcnn_vitdet_s_d3_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "ViTDet-S (DeiT III)", "SFP (_1)"),
+    ("mask_rcnn_vitdet_s_d3_fpn_4s_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)", "FPN-4s"),
+    ("mask_rcnn_vitdet_s_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S", "SFP"),
+    ("mask_rcnn_vitdet_s_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "ViTDet-S", "SFP (_1)"),
+    ("mask_rcnn_vitdet_s_fpn_4s_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S", "FPN-4s"),
+    ("mask_rcnn_vim_s_sfp_vl_ft_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Vim-S", "SFP"),
+    ("mask_rcnn_vim_s_sfp_vl_ft_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp_1", "Vim-S", "SFP (_1)"),
+    ("mask_rcnn_vim_s_fpn_4s_vl_ft_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Vim-S", "FPN-4s"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_fp_fpn_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet", "FP-FPN"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet", "FPN-4s"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_fpn_lm_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet", "FPN-lm"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_fpn_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet", "FPN"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_sfp_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet", "SFP"),
+]
+
+# DropPath & LLRD micro-ablations (49 ablation runs + 7 Round-1 defaults = 56 unique models).
+# Split into 3 paper-aligned sub-tables rendered together in model_zoo/micro_ablations.md
+# (exact LLRD and DropPath values are parsed directly from each model config).
+MICRO_DROPPATH: List[Tuple[str, str]] = [
+    # TransNeXt-T (DP 0.0 -> 0.5, default 0.4)
+    ("mask_rcnn_transnext_t_00_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    ("mask_rcnn_transnext_t_01_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    ("mask_rcnn_transnext_t_02_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    ("mask_rcnn_transnext_t_03_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    ("mask_rcnn_transnext_t_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    ("mask_rcnn_transnext_t_05_DP_fpn_tx_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TransNeXt-T"),
+    # HieraDet-T (LLRD 0.8, DP 0.0 -> 0.4, default 0.1)
+    ("mask_rcnn_hieradet_t_08_LLRD_00_DP_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_08_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_08_LLRD_02_DP_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_08_LLRD_03_DP_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_08_LLRD_04_DP_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    # CAFormer-S18 (DP 0.0 -> 0.4, default 0.1)
+    ("mask_rcnn_caformer_s18_00_DP_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "CAFormer-S18"),
+    ("mask_rcnn_caformer_s18_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_2", "CAFormer-S18"),
+    ("mask_rcnn_caformer_s18_02_DP_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "CAFormer-S18"),
+    ("mask_rcnn_caformer_s18_03_DP_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "CAFormer-S18"),
+    ("mask_rcnn_caformer_s18_04_DP_fpn_sa_in1k_ms_coco_0_0_0_lsj_swin_mm_3x", "CAFormer-S18"),
+    # TrVDet-S (EVA-02) (LLRD 0.8, DP 0.0 -> 0.4, default 0.1)
+    ("mask_rcnn_trvdet_s_08_LLRD_00_DP_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_08_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_08_LLRD_02_DP_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_08_LLRD_03_DP_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_08_LLRD_04_DP_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    # ViTDet-S (LLRD 0.9, DP 0.0 -> 0.4, default 0.1)
+    ("mask_rcnn_vitdet_s_09_LLRD_00_DP_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_09_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_09_LLRD_02_DP_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_09_LLRD_03_DP_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_09_LLRD_04_DP_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    # Robust-ResNet (DP 0.0 -> 0.4, default 0.1)
+    ("mask_rcnn_robust_resnet_uidw_sbn_00_DP_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_02_DP_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_03_DP_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet"),
+    ("mask_rcnn_robust_resnet_uidw_sbn_04_DP_fpn_4s_uv_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "Robust-ResNet"),
+]
+
+MICRO_LLRD: List[Tuple[str, str]] = [
+    # TrVDet-S (EVA-02) (LLRD 0.6 -> 0.9, off)
+    ("mask_rcnn_trvdet_s_06_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_07_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_08_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_09_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    ("mask_rcnn_trvdet_s_no_LLRD_sfp_ba_eva02_mae_in21k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "TrVDet-S (EVA-02)"),
+    # ViTDet-S (DeiT III) (LLRD 0.6 -> 0.9, off)
+    ("mask_rcnn_vitdet_s_d3_06_LLRD_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)"),
+    ("mask_rcnn_vitdet_s_d3_07_LLRD_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)"),
+    ("mask_rcnn_vitdet_s_d3_08_LLRD_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)"),
+    ("mask_rcnn_vitdet_s_d3_09_LLRD_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)"),
+    ("mask_rcnn_vitdet_s_d3_no_LLRD_sfp_fb_in1k_d3_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S (DeiT III)"),
+    # HieraDet-T (LLRD 0.6 -> 0.9, off)
+    ("mask_rcnn_hieradet_t_06_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_07_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_08_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_09_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    ("mask_rcnn_hieradet_t_no_LLRD_fpn_fb_mae_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HieraDet-T"),
+    # ViTDet-S (LLRD 0.6 -> 0.9, off)
+    ("mask_rcnn_vitdet_s_06_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_07_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_08_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_09_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+    ("mask_rcnn_vitdet_s_no_LLRD_sfp_fb_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ViTDet-S"),
+]
+
+MICRO_LLRD_CONTROLS: List[Tuple[str, str]] = [
+    ("mask_rcnn_hornet_t_gf_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HorNet-T"),
+    ("mask_rcnn_hornet_t_gf_no_LLRD_fpn_tc_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "HorNet-T"),
+    ("mask_rcnn_convnext_v2_t_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-v2-T"),
+    ("mask_rcnn_convnext_v2_t_no_LLRD_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-v2-T"),
+    ("mask_rcnn_vrwkv_adapter_s_sbn_fpn_ogvl_in1k_ms_coco_0_0_0_lsj_p256_swin_mm_3x_amp", "VRWKV-Adapter-S"),
+    ("mask_rcnn_vrwkv_adapter_s_sbn_no_LLRD_fpn_ogvl_in1k_ms_coco_0_0_0_lsj_p256_swin_mm_3x_amp", "VRWKV-Adapter-S"),
+    ("mask_rcnn_convnext_t_p4_w7_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-T"),
+    ("mask_rcnn_convnext_t_p4_w7_no_LLRD_fpn_mm_in1k_ms_coco_0_0_0_lsj_swin_mm_3x_amp", "ConvNeXt-T"),
+]
+
+MICRO_SUBSTUDIES = ("droppath_ablation", "llrd_ablation", "llrd_control_pairs")
+
+ALL_STUDIES = (
+    "backbone_exploration",
+    "framework_exploration",
+    "scale_exploration",
+    "backbone_x_framework",
+    "hyperparameter_search",
+    "noise_exploration",
+    "bn_exploration",
+    "window_exploration",
+    "query_ablation",
+    "neck_exploration",
+    "micro_ablations",
+)
 
 CSV_METRICS: Dict[str, List[Tuple[str, str, float]]] = {
     "ms_coco": [
@@ -265,6 +488,27 @@ DATASET_TERMS = (
 )
 
 
+def _format_hyperparam_label(run_name: str) -> str:
+    """Build a concise human-readable label for a ResNet-50 hyperparameter/baseline recipe."""
+    norm = "SyncBN" if "_sbn_" in run_name else ("FrozenBN" if "_fbn_" in run_name else "BN")
+    init = "Random" if "_random_" in run_name else ("TV2" if "_tv2_" in run_name else "TV1")
+    aug = next(
+        (lbl for tok, lbl in (("_lsj_", "LSJ"), ("_ms_detr_", "MS-DETR"), ("_ms_d2_", "MS-D2"), ("_ms_mm_", "MS-MM"), ("_hflip_", "HFlip")) if tok in run_name),
+        "LSJ",
+    )
+    sched = next(
+        (lbl for tok, lbl in (("swin_mm_3x", "AdamW 3x"), ("rcnn_tv_2x", "SGD 2x (TV)"), ("rcnn_d2_3x", "SGD 3x (D2)"), ("rcnn_mm_3x", "SGD 3x")) if tok in run_name),
+        "3x",
+    )
+    parts = [norm, init, aug, sched]
+    if run_name.endswith("_amp") or "_amp_" in run_name:
+        parts.append("AMP")
+    m = re.search(r"_ms_coco_(\d+_\d+_\d+)_", run_name)
+    if m and m.group(1) != "0_0_0":
+        parts.append(f"seed {m.group(1)}")
+    return " · ".join(parts)
+
+
 def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
     """Build ordered run specs from the selected paper studies."""
     catalog: Dict[str, Dict[str, Any]] = {}
@@ -275,6 +519,7 @@ def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
         order_idx: int,
         display: str,
         init: Optional[str] = None,
+        study_cols: Optional[List[str]] = None,
         extra: Optional[Dict[str, str]] = None,
     ) -> None:
         if run_name not in catalog:
@@ -283,6 +528,7 @@ def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
                 "paper_studies": [study],
                 "study_order": {study: order_idx},
                 "display_names": {study: display},
+                "study_labels": {},
                 "init": init,
             }
         else:
@@ -292,6 +538,8 @@ def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
             catalog[run_name]["display_names"][study] = display
             if init and not catalog[run_name]["init"]:
                 catalog[run_name]["init"] = init
+        if study_cols is not None:
+            catalog[run_name]["study_labels"][study] = study_cols
         if extra:
             catalog[run_name].update(extra)
 
@@ -314,6 +562,33 @@ def build_study_catalog(studies: List[str]) -> Dict[str, Dict[str, Any]]:
                 init="SL",
                 extra={"backbone_display": bb_disp, "framework_display": fw_disp, "schedule_label": sched_lbl},
             )
+    if "hyperparameter_search" in studies:
+        for i, rn in enumerate(HYPERPARAMETER_SEARCH, 1):
+            lbl = _format_hyperparam_label(rn)
+            _add(rn, "hyperparameter_search", i, lbl, study_cols=[lbl])
+    if "noise_exploration" in studies:
+        for i, (rn, model_disp, seed_lbl) in enumerate(NOISE_EXPLORATION, 1):
+            _add(rn, "noise_exploration", i, f"{model_disp} ({seed_lbl})", study_cols=[model_disp, seed_lbl])
+    if "bn_exploration" in studies:
+        for i, (rn, bb_disp, norm_lbl) in enumerate(BN_EXPLORATION, 1):
+            _add(rn, "bn_exploration", i, f"{bb_disp} ({norm_lbl})", study_cols=[bb_disp, norm_lbl])
+    if "window_exploration" in studies:
+        for i, (rn, bb_disp, win_lbl) in enumerate(WINDOW_EXPLORATION, 1):
+            _add(rn, "window_exploration", i, f"{bb_disp} ({win_lbl})", study_cols=[bb_disp, win_lbl])
+    if "query_ablation" in studies:
+        for i, (rn, fw_disp, setting_lbl) in enumerate(QUERY_ABLATION, 1):
+            _add(rn, "query_ablation", i, f"{fw_disp} ({setting_lbl})", study_cols=[fw_disp, setting_lbl])
+    if "neck_exploration" in studies:
+        for i, (rn, bb_disp, neck_lbl) in enumerate(NECK_EXPLORATION, 1):
+            _add(rn, "neck_exploration", i, f"{bb_disp} ({neck_lbl})", study_cols=[bb_disp, neck_lbl])
+    if "micro_ablations" in studies:
+        for sub_key, sub_rows in (
+            ("droppath_ablation", MICRO_DROPPATH),
+            ("llrd_ablation", MICRO_LLRD),
+            ("llrd_control_pairs", MICRO_LLRD_CONTROLS),
+        ):
+            for i, (rn, bb_disp) in enumerate(sub_rows, 1):
+                _add(rn, sub_key, i, bb_disp, study_cols=[bb_disp])
     return catalog
 
 
@@ -403,14 +678,46 @@ def resolve_config(
     }
 
 
+def _extract_reg_params(path: Path, seen: Optional[set] = None) -> Dict[str, Optional[float]]:
+    """Extract effective ``drop_path_rate`` and ``llrd`` from a model config (following base imports)."""
+    seen = seen if seen is not None else set()
+    resolved = path.resolve()
+    if resolved in seen or not resolved.is_file():
+        return {}
+    seen.add(resolved)
+    src = resolved.read_text(encoding="utf-8", errors="ignore")
+    vals: Dict[str, Optional[float]] = {}
+    for m in re.finditer(r"from\s+(\.[.\w]*)\s+import\s+", src):
+        mod = m.group(1)
+        dots = len(mod) - len(mod.lstrip("."))
+        rest = mod.lstrip(".")
+        base_dir = resolved.parent
+        for _ in range(dots - 1):
+            base_dir = base_dir.parent
+        target = base_dir.joinpath(*rest.split(".")).with_suffix(".py") if rest else base_dir / "__init__.py"
+        vals.update(_extract_reg_params(target, seen))
+    dp = re.findall(r"drop_path_rate\s*=\s*([\d.]+)", src)
+    if dp:
+        vals["drop_path_rate"] = float(dp[-1])
+    if re.search(r"constructor\s*=\s*None", src):
+        vals["llrd"] = None
+    lr = re.findall(r"(?:layer_)?decay_rate\s*=\s*([\d.]+)", src)
+    if lr:
+        vals["llrd"] = float(lr[-1])
+    if "no_LLRD" in path.stem:
+        vals["llrd"] = None
+    return vals
+
+
 def lookup_complexity(csv_row: Dict[str, str], complexities: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """Return full multi-resolution complexity metadata (params, MACs, activations, runtimes, GPU)."""
     if not complexities:
         return None
-    llrd_strip = {"trvdet_s_08_LLRD": "trvdet_s", "hieradet_t_08_LLRD": "hieradet_t", "vitdet_s_d3_09_LLRD": "vitdet_s_d3"}
     fw = csv_row["framework"]
-    bb = llrd_strip.get(csv_row["backbone"], csv_row["backbone"])
+    bb = re.sub(r"_(?:no|\d+)_(?:LLRD|DP)", "", csv_row["backbone"])
     key = f"{fw}_{bb}_{csv_row['neck']}"
+    if key == "deformable_detr++_5ds_900_r50_sbn_cm":
+        key = "deformable_detr++_5ds_900q_r50_sbn_cm"
 
     group = fw
     for prefix in ("align_detr", "co_detr", "deformable_detr"):
@@ -489,12 +796,20 @@ def infer_licensing(run_name: str) -> Dict[str, Any]:
         weights_init_lic = eff_lic = "CC-BY-NC-4.0"
         restricted = True
 
+    is_random = "_random_" in low
+    if is_random:
+        weights_init_lic = "None (random init)"
+    ds_terms = (
+        "Trained from scratch on MS-COCO (CC-BY-4.0 annotations, Flickr image terms)."
+        if is_random else DATASET_TERMS
+    )
+
     return {
         "weights_license": eff_lic,
         "code_license": code_lic,
         "pretrained_weights_license": weights_init_lic,
         "commercial_use_restricted": restricted,
-        "dataset_terms": DATASET_TERMS,
+        "dataset_terms": ds_terms,
     }
 
 
@@ -511,7 +826,11 @@ def build_record(
     wandb_urls: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Build the canonical manifest record for ``run_name`` (prior to filling file sha256/size)."""
-    default_exp = "scale_exploration" if spec["canonical_study"] == "backbone_x_framework" else spec["canonical_study"]
+    canon = spec["canonical_study"]
+    default_exp = (
+        "scale_exploration" if canon == "backbone_x_framework"
+        else ("micro_ablations" if canon in MICRO_SUBSTUDIES else canon)
+    )
     wandb_exp = (csv_row.get("experiment") or "").strip() or default_exp
     complexity = lookup_complexity(csv_row, complexities)
 
@@ -524,6 +843,20 @@ def build_record(
         }
     if metrics["ms_coco"].get("bbox_ap") is None:
         raise RuntimeError(f"Missing ms-coco bbox AP in results CSV for '{run_name}'")
+
+    study_labels = {k: list(v) for k, v in spec.get("study_labels", {}).items()}
+    reg_params: Dict[str, Optional[float]] = {}
+    if any(s in spec["paper_studies"] for s in MICRO_SUBSTUDIES):
+        reg_params = _extract_reg_params(REPO_ROOT / "configs" / "models" / cfg["model"])
+        llrd_val = reg_params.get("llrd")
+        dp_val = reg_params.get("drop_path_rate")
+        llrd_str = f"{llrd_val:g}" if llrd_val is not None else "off"
+        dp_str = f"{dp_val:g}" if dp_val is not None else "—"
+        if "droppath_ablation" in study_labels:
+            study_labels["droppath_ablation"] = [study_labels["droppath_ablation"][0], dp_str, llrd_str]
+        for s in ("llrd_ablation", "llrd_control_pairs"):
+            if s in study_labels:
+                study_labels[s] = [study_labels[s][0], llrd_str, dp_str]
 
     meta_dict: Dict[str, Any] = {
         "run_name": run_name,
@@ -540,6 +873,11 @@ def build_record(
         "iter": int(float(csv_row["iter"])) if csv_row.get("iter") else None,
         "seen_images": int(float(csv_row["seen_images"])) if csv_row.get("seen_images") else None,
     }
+    if study_labels:
+        meta_dict["study_labels"] = study_labels
+    if reg_params:
+        meta_dict["llrd"] = reg_params.get("llrd")
+        meta_dict["drop_path_rate"] = reg_params.get("drop_path_rate")
     for extra_key in ("backbone_display", "framework_display", "schedule_label"):
         if spec.get(extra_key):
             meta_dict[extra_key] = spec[extra_key]
@@ -573,8 +911,9 @@ def record_to_safetensors_meta(record: Dict[str, Any]) -> Dict[str, str]:
     )
     train_cmd = None
     if cfg.get("backbone_weights") and cfg.get("seed") is not None:
+        bw_arg = "random" if cfg["backbone_weights"].endswith(".random") else cfg["backbone_weights"]
         train_cmd = (
-            f"train.py --model {cfg['model']} --model-backbone-weights {cfg['backbone_weights']} "
+            f"train.py --model {cfg['model']} --model-backbone-weights {bw_arg} "
             f"--dataset {cfg['dataset']} --dataloader {cfg['dataloader']} "
             f"--train-pipeline {cfg['train_pipeline']} --test-pipeline {cfg['test_pipeline']} "
             f"--schedule {cfg['schedule']} --seed {cfg['seed']} "
@@ -1115,7 +1454,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--studies", nargs="+", default=list(ALL_STUDIES),
         choices=list(ALL_STUDIES),
-        help="Paper studies to export (default: all 4 main studies = 118 unique models).",
+        help="Paper studies to export (default: all 11 curated studies = 258 unique models).",
     )
     parser.add_argument("--runs", nargs="+", default=None, help="Optional subset of run_names (e.g., for smoke testing).")
     parser.add_argument("--repo-id", type=str, default="JohannesTheo/robust-detection-baselines", help="HF repo ID.")
